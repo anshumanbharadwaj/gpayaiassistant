@@ -34,6 +34,8 @@ let showTranscript=false;
 let transcriptLog=[];
 let browserRec=null;
 let pttHolding=false;
+const hasBrowserStt=Boolean(window.SpeechRecognition||window.webkitSpeechRecognition);
+function usesGoogleBrowserStt(){return hasBrowserStt&&(!voicePrefs.sttProvider||voicePrefs.sttProvider==='browser')}
 try{
   const saved=localStorage.getItem('munshi_language');if(['as','hi','en'].includes(saved))lang=saved;
   const savedPrefs=JSON.parse(localStorage.getItem('munshi_voice_prefs')||'null');
@@ -83,11 +85,11 @@ function conversation(){
     content=btn('say:500','₹500 · Demo amount','rowbtn');
   }
   const ended=stage==='ended';
-  const hasBrowserStt = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
-  const sttChoices = [...new Set([...(serverStatus.availableStt||[]), ...(hasBrowserStt?['browser']:[])])];
+  const sttChoices = [...new Set([...(hasBrowserStt?['browser']:[]), ...(serverStatus.availableStt||[])])];
   const ttsChoices = [...new Set([...(serverStatus.availableTts||[]), 'browser'])];
   const llmChoices = [...new Set([...(serverStatus.availableLlm||['deterministic'])])];
-  const labelFor = p => ({sarvam:'Sarvam AI',elevenlabs:'ElevenLabs Scribe',openai:'ChatGPT / OpenAI',claude:'Claude (Anthropic)',local:'Local Python',browser:'Browser Native',deterministic:'Fast Rules'}[p]||p);
+  const labelFor = p => ({sarvam:'Sarvam AI',elevenlabs:'ElevenLabs Scribe',openai:'ChatGPT / OpenAI',claude:'Claude (Anthropic)',local:'Local Python',browser:'Google / Browser Free',deterministic:'Fast Rules'}[p]||p);
+  const autoSttLabel = hasBrowserStt ? 'Google / Browser Free' : labelFor(serverStatus.sttProvider||'local');
   const settingsDrawer = showVoiceSettings ? `<div class="voice-drawer" aria-label="Voice settings">
     <h3>Voice Mode Settings</h3>
     <div class="setting-row"><span>Input mode</span><div class="seg">
@@ -101,7 +103,7 @@ function conversation(){
       <button class="${voicePrefs.chimes?'on':''}" data-action="vchime:on">On</button>
       <button class="${!voicePrefs.chimes?'on':''}" data-action="vchime:off">Off</button>
     </div></div>
-    ${sttChoices.length?`<div class="setting-row"><label for="prefStt">Voice recognition</label><select id="prefStt"><option value="">Auto (${safe(labelFor(serverStatus.sttProvider||'local'))})</option>${sttChoices.map(p=>`<option value="${p}" ${voicePrefs.sttProvider===p?'selected':''}>${safe(labelFor(p))}</option>`).join('')}</select></div>`:''}
+    ${sttChoices.length?`<div class="setting-row"><label for="prefStt">Voice recognition</label><select id="prefStt"><option value="">Auto (${safe(autoSttLabel)})</option>${sttChoices.map(p=>`<option value="${p}" ${voicePrefs.sttProvider===p?'selected':''}>${safe(labelFor(p))}</option>`).join('')}</select></div>`:''}
     ${ttsChoices.length?`<div class="setting-row"><label for="prefTts">Assistant voice</label><select id="prefTts"><option value="">Auto (${safe(labelFor(serverStatus.ttsProvider||'local'))})</option>${ttsChoices.map(p=>`<option value="${p}" ${voicePrefs.ttsProvider===p?'selected':''}>${safe(labelFor(p))}</option>`).join('')}</select></div>`:''}
     ${(voicePrefs.ttsProvider==='openai'||(!voicePrefs.ttsProvider&&serverStatus.ttsProvider==='openai'))?`<div class="setting-row"><label for="prefVoice">ChatGPT voice</label><select id="prefVoice">${['coral','alloy','sage','shimmer','verse'].map(v=>`<option value="${v}" ${voicePrefs.openaiVoice===v?'selected':''}>${v}</option>`).join('')}</select></div>`:''}
     ${llmChoices.length>1?`<div class="setting-row"><label for="prefLlm">Assistant brain</label><select id="prefLlm"><option value="">Auto (${safe(labelFor(serverStatus.llmProvider||'deterministic'))})</option>${llmChoices.map(p=>`<option value="${p}" ${voicePrefs.llmProvider===p?'selected':''}>${safe(labelFor(p))}</option>`).join('')}</select></div>`:''}
@@ -143,7 +145,7 @@ function profile(){return `<div class="screen">${header('You')}<div class="nativ
 function render(){
   app.innerHTML=status()+({home,conversation,review,auth,balances:balanceScreen,transactions,scanner,success,profile,language:languageScreen}[screen]||home)();
   const select=document.getElementById('voiceLanguage');if(select)select.onchange=()=>setLanguage(select.value);
-  const pStt=document.getElementById('prefStt');if(pStt)pStt.onchange=()=>{voicePrefs.sttProvider=pStt.value;savePrefs();render()};
+  const pStt=document.getElementById('prefStt');if(pStt)pStt.onchange=()=>{voicePrefs.sttProvider=pStt.value;savePrefs();pauseTurn();if(usesGoogleBrowserStt())micCapture.close();render();if(voiceSession)continueListening()};
   const pTts=document.getElementById('prefTts');if(pTts)pTts.onchange=()=>{voicePrefs.ttsProvider=pTts.value;savePrefs();render()};
   const pLlm=document.getElementById('prefLlm');if(pLlm)pLlm.onchange=()=>{voicePrefs.llmProvider=pLlm.value;savePrefs();render()};
   const pVoice=document.getElementById('prefVoice');if(pVoice)pVoice.onchange=()=>{voicePrefs.openaiVoice=pVoice.value;savePrefs()};
@@ -246,7 +248,28 @@ function microphoneError(error){
 function stopBrowserRecognition(){
   if(!browserRec)return;
   const r=browserRec;browserRec=null;interimHeard='';
-  try{r.onresult=null;r.onerror=null;r.onend=null;r.abort()}catch{}
+  try{r.onstart=null;r.onspeechstart=null;r.onspeechend=null;r.onresult=null;r.onerror=null;r.onend=null;r.abort()}catch{}
+}
+function finishBrowserRecognition(){
+  const pending=interimHeard.trim();
+  if(!browserRec){
+    if(pending){interimHeard='';playChime('sent',voicePrefs.chimes);lastHeard=pending.slice(0,150);handle(lastHeard);return true}
+    return false;
+  }
+  const active=browserRec;
+  try{active.stop()}catch{}
+  if(pending){
+    setTimeout(()=>{
+      if(browserRec===active&&interimHeard.trim()){
+        const text=interimHeard.trim();
+        stopBrowserRecognition();
+        playChime('sent',voicePrefs.chimes);
+        lastHeard=text.slice(0,150);
+        handle(lastHeard);
+      }
+    },450);
+  }
+  return true;
 }
 function startBrowserRecognition(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -258,7 +281,9 @@ function startBrowserRecognition(){
   rec.interimResults=true;
   rec.continuous=false;
   rec.maxAlternatives=1;
-  rec.onstart=()=>{if(browserRec===rec){voiceState='listening';updateVoice();playChime('listen',voicePrefs.chimes)}};
+  rec.onstart=()=>{if(browserRec===rec){voiceState='listening';updateVoice();updateVoiceLevel(0.18);playChime('listen',voicePrefs.chimes);hint('')}};
+  rec.onspeechstart=()=>{if(browserRec===rec){voiceState='hearing';updateVoice();updateVoiceLevel(0.65)}};
+  rec.onspeechend=()=>{if(browserRec===rec)updateVoiceLevel(0.12)};
   rec.onresult=event=>{
     if(browserRec!==rec)return;
     let interim='',finalText='';
@@ -266,9 +291,10 @@ function startBrowserRecognition(){
       const t=event.results[i][0]?.transcript||'';
       if(event.results[i].isFinal)finalText+=t;else interim+=t;
     }
-    if(interim.trim()){interimHeard=interim.trim();voiceState='hearing';render()}
+    if(interim.trim()){interimHeard=interim.trim();voiceState='hearing';updateVoiceLevel(0.75);render()}
     if(finalText.trim()){
       stopBrowserRecognition();
+      updateVoiceLevel(0);
       playChime('sent',voicePrefs.chimes);
       lastHeard=finalText.trim().slice(0,150);
       handle(lastHeard);
@@ -277,18 +303,33 @@ function startBrowserRecognition(){
   rec.onerror=event=>{
     if(browserRec!==rec)return;
     stopBrowserRecognition();
-    if(event.error==='no-speech'&&voiceSession&&voicePrefs.mode==='handsfree'&&screen==='conversation'){
-      setTimeout(()=>{if(voiceSession&&!actionPending&&voiceState!=='speaking')startBrowserRecognition()},300);
+    updateVoiceLevel(0);
+    if(event.error==='not-allowed'||event.error==='service-not-allowed'){
+      endVoice();
+      hint('Allow microphone access for this site in your phone browser, then tap Start voice.');
       return;
     }
-    hint('Browser recognition error: '+event.error+'. You can type or switch STT provider in ⚙.');
+    if((event.error==='no-speech'||event.error==='aborted')&&voiceSession&&voicePrefs.mode==='handsfree'&&screen==='conversation'){
+      setTimeout(()=>{if(voiceSession&&!actionPending&&voiceState!=='speaking')startBrowserRecognition()},350);
+      return;
+    }
+    hint('Voice recognition paused ('+event.error+'). Tap Start voice to try again or type below.');
     voiceState='idle';updateVoice();
   };
   rec.onend=()=>{
     if(browserRec!==rec)return;
+    const leftover=interimHeard.trim();
     browserRec=null;
+    interimHeard='';
+    updateVoiceLevel(0);
+    if(leftover&&voiceSession&&!actionPending&&screen==='conversation'){
+      playChime('sent',voicePrefs.chimes);
+      lastHeard=leftover.slice(0,150);
+      handle(lastHeard);
+      return;
+    }
     if(voiceSession&&!actionPending&&voicePrefs.mode==='handsfree'&&screen==='conversation'&&voiceState!=='speaking'&&voiceState!=='processing'){
-      setTimeout(()=>{if(voiceSession&&!actionPending&&voiceState!=='speaking')startBrowserRecognition()},300);
+      setTimeout(()=>{if(voiceSession&&!actionPending&&voiceState!=='speaking')startBrowserRecognition()},350);
     }
   };
   try{rec.start();return true}catch{browserRec=null;return false}
@@ -319,7 +360,7 @@ function continueListening(){
   if(voicePrefs.mode==='ptt'){
     voiceState='listening';updateVoice();return;
   }
-  if(voicePrefs.sttProvider==='browser'){
+  if(usesGoogleBrowserStt()){
     if(startBrowserRecognition())return;
   }
   if(!micCapture.listen()) return;
@@ -333,7 +374,7 @@ async function startPttHold(){
   pttHolding=true;
   pauseTurn();
   voiceSession=true;
-  if(voicePrefs.sttProvider==='browser'){
+  if(usesGoogleBrowserStt()){
     render();startBrowserRecognition();return;
   }
   await micCapture.open().catch(microphoneError);
@@ -346,8 +387,8 @@ async function startPttHold(){
 function endPttHold(){
   if(!pttHolding)return;
   pttHolding=false;
-  if(voicePrefs.sttProvider==='browser'){
-    try{browserRec?.stop()}catch{}
+  if(usesGoogleBrowserStt()){
+    finishBrowserRecognition();
     render();return;
   }
   const sent=micCapture.flush();
@@ -356,7 +397,11 @@ function endPttHold(){
 }
 function interruptAndListen(){
   if(screen!=='conversation'||stage==='ended')return;
-  if(voiceState==='hearing'){micCapture.flush();return}
+  if(voiceState==='hearing'){
+    if(usesGoogleBrowserStt())finishBrowserRecognition();
+    else micCapture.flush();
+    return;
+  }
   if(voiceState==='speaking'){
     playChime('interrupt',voicePrefs.chimes);
     speaker.stop();
@@ -450,10 +495,14 @@ async function startVoice(fromHome=false){
   micProblem='';
   voiceState='connecting';
   updateVoice();
-  const micReady = micCapture.open().then(() => true, error => {
-    if(sequence===sessionSequence) microphoneError(error);
-    return false;
-  });
+  // Avoid opening getUserMedia when using Google/Browser Web Speech API so mobile browsers
+  // do not lock the microphone away from SpeechRecognition.
+  const micReady = usesGoogleBrowserStt()
+    ? Promise.resolve(true)
+    : micCapture.open().then(() => true, error => {
+        if(sequence===sessionSequence) microphoneError(error);
+        return false;
+      });
   if(fromHome){
     lastHeard='';
     await dispatch('voice');
@@ -474,7 +523,7 @@ function setLanguage(value){
 }
 function handle(text){addTranscript('user',text);return dispatch('utterance',{text,lang,llmProvider:voicePrefs.llmProvider||undefined})}
 async function camera(){if(!navigator.mediaDevices?.getUserMedia){document.getElementById('scanstatus').textContent='Camera unavailable. Use the sample QR.';return}try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if(screen!=='scanner'){s.getTracks().forEach(t=>t.stop());return}stopCamera();stream=s;const v=document.getElementById('camera');v.srcObject=stream;v.hidden=false;document.getElementById('scanstatus').textContent='Camera preview active. Use sample QR to continue the demo.'}catch{if(screen==='scanner')document.getElementById('scanstatus').textContent='Camera permission denied or unavailable. Use the sample QR.'}}
-app.addEventListener('click',e=>{const button=e.target.closest('[data-action]');if(!button)return;const a=button.dataset.action;if(a.startsWith('say:')){handle(a.slice(4));return}if(a.startsWith('bank:')){handle(a.slice(5));return}if(a.startsWith('contact:')){dispatch('contact',{index:Number(a.slice(8))});return}if(a.startsWith('chooseContact:')){dispatch('chooseContact',{index:Number(a.slice(14))});return}if(a.startsWith('change:')){handle('change '+a.slice(7));return}if(a.startsWith('lang:')){speaker.unlock();setLanguage(a.slice(5));startVoice(true);return}if(a.startsWith('vmode:')){voicePrefs.mode=a.slice(6);savePrefs();pauseTurn();render();if(voiceSession)continueListening();return}if(a.startsWith('vspeed:')){voicePrefs.speed=Number(a.slice(7));savePrefs();render();return}if(a.startsWith('vchime:')){voicePrefs.chimes=a.slice(7)==='on';savePrefs();if(voicePrefs.chimes)playChime('listen',true);render();return}switch(a){case'voice':speaker.unlock();transcriptLog=[];startVoice(true);break;case'payManual':dispatch('payManual');break;case'mic':speaker.unlock();if(voiceSession){endVoice();hint('Microphone muted. Tap Start voice to resume.')}else startVoice();break;case'orbTap':speaker.unlock();interruptAndListen();break;case'toggleVoiceSettings':showVoiceSettings=!showVoiceSettings;if(showVoiceSettings)showTranscript=false;render();break;case'toggleTranscript':showTranscript=!showTranscript;if(showTranscript)showVoiceSettings=false;render();break;case'sendNow':micCapture.flush();break;case'repeat':speaker.unlock();pauseTurn();speakPrompt(currentQuestion());break;case'correct':handle('change details');break;case'camera':camera();break;case'toggleVoice':voiceEnabled=!voiceEnabled;endVoice();render();break;case'money':dispatch('transactions');break;case'profile':screen='profile';render();break;case'changeLanguage':screen='language';render();break;case'end':case'cancelPay':dispatch('cancelPay');break;case'home':case'pay':case'verify':case'verifyBalance':case'balances':case'transactions':case'scanner':case'demoQR':case'reset':case'unsupported':dispatch(a);break}});
+app.addEventListener('click',e=>{const button=e.target.closest('[data-action]');if(!button)return;const a=button.dataset.action;if(a.startsWith('say:')){handle(a.slice(4));return}if(a.startsWith('bank:')){handle(a.slice(5));return}if(a.startsWith('contact:')){dispatch('contact',{index:Number(a.slice(8))});return}if(a.startsWith('chooseContact:')){dispatch('chooseContact',{index:Number(a.slice(14))});return}if(a.startsWith('change:')){handle('change '+a.slice(7));return}if(a.startsWith('lang:')){speaker.unlock();setLanguage(a.slice(5));startVoice(true);return}if(a.startsWith('vmode:')){voicePrefs.mode=a.slice(6);savePrefs();pauseTurn();render();if(voiceSession)continueListening();return}if(a.startsWith('vspeed:')){voicePrefs.speed=Number(a.slice(7));savePrefs();render();return}if(a.startsWith('vchime:')){voicePrefs.chimes=a.slice(7)==='on';savePrefs();if(voicePrefs.chimes)playChime('listen',true);render();return}switch(a){case'voice':speaker.unlock();transcriptLog=[];startVoice(true);break;case'payManual':dispatch('payManual');break;case'mic':speaker.unlock();if(voiceSession){endVoice();hint('Microphone muted. Tap Start voice to resume.')}else startVoice();break;case'orbTap':speaker.unlock();interruptAndListen();break;case'toggleVoiceSettings':showVoiceSettings=!showVoiceSettings;if(showVoiceSettings)showTranscript=false;render();break;case'toggleTranscript':showTranscript=!showTranscript;if(showTranscript)showVoiceSettings=false;render();break;case'sendNow':if(usesGoogleBrowserStt())finishBrowserRecognition();else micCapture.flush();break;case'repeat':speaker.unlock();pauseTurn();speakPrompt(currentQuestion());break;case'correct':handle('change details');break;case'camera':camera();break;case'toggleVoice':voiceEnabled=!voiceEnabled;endVoice();render();break;case'money':dispatch('transactions');break;case'profile':screen='profile';render();break;case'changeLanguage':screen='language';render();break;case'end':case'cancelPay':dispatch('cancelPay');break;case'home':case'pay':case'verify':case'verifyBalance':case'balances':case'transactions':case'scanner':case'demoQR':case'reset':case'unsupported':dispatch(a);break}});
 window.addEventListener('pagehide',()=>{endVoice();stopCamera()});document.addEventListener('visibilitychange',()=>{if(document.hidden){endVoice();stopCamera()}});
 fetch('/api/status').then(r=>r.json()).then(s=>{serverStatus=s;if(screen==='conversation')render()}).catch(()=>{});
 fetch('/api/state').then(r=>r.json()).then(state=>{applyState(state);render()}).catch(()=>{render();hint('Server unavailable. Start the local development server.')});
