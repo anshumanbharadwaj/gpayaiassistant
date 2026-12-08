@@ -1,0 +1,46 @@
+{"lang":"en","text":"Could you show me my bank balance?","intent":"balance"}
+{"lang":"en","text":"How much money do I have?","intent":"balance"}
+{"lang":"en","text":"I need to see my transactions","intent":"history"}
+{"lang":"en","text":"Open the QR scanner please","intent":"scan"}
+{"lang":"en","text":"Send five hundred rupees to Ananya","intent":"send","amount":500,"recipient":"Ananya Das"}
+{"lang":"en","text":"Pay Rahul ₹800 from Axis","intent":"send","amount":800,"recipient":"Rahul","bank":"axis"}
+{"lang":"en","text":"Can I send money to my daughter?","intent":"send"}
+{"lang":"en","text":"Actually change the amount","intent":"change","field":"amount"}
+{"lang":"en","text":"No, change the recipient","intent":"change","field":"recipient"}
+{"lang":"en","text":"Use HDFC Bank","intent":"unknown","bank":"hdfc"}
+{"lang":"en","text":"Wait, cancel","intent":"unknown","note":"Known parser limitation: cancellation is not reliably detected mid-utterance"}
+{"lang":"en","text":"Cancel","intent":"cancel"}
+{"lang":"en","text":"Repeat that please","intent":"repeat"}
+{"lang":"en","text":"Send maybe 500 or 800","intent":"send","amount":null}
+{"lang":"en","text":"Pay Ananya and Nandana","intent":"send","note":"Ambiguous contact requires clarification"}
+{"lang":"en","text":"I meant one thousand","intent":"unknown","amount":1000}
+{"lang":"hi","text":"मेरा बैलेंस दिखाओ","intent":"balance"}
+{"lang":"hi","text":"खाते में कितना पैसा है","intent":"balance"}
+{"lang":"hi","text":"पुराने लेनदेन दिखाइए","intent":"history"}
+{"lang":"hi","text":"क्यूआर स्कैन करना है","intent":"scan"}
+{"lang":"hi","text":"मेरी बेटी को पाँच सौ रुपये भेजने हैं","intent":"send","amount":500}
+{"lang":"hi","text":"अनन्या को ५०० रुपये भेजो","intent":"send","amount":500,"recipient":"Ananya Das"}
+{"lang":"hi","text":"राहुल को आठ सौ रुपये भेज दो","intent":"send","amount":800,"recipient":"Rahul"}
+{"lang":"hi","text":"एच डी एफ सी बैंक से भेजो","intent":"send","bank":"hdfc"}
+{"lang":"hi","text":"रकम बदलनी है","intent":"change","field":"amount"}
+{"lang":"hi","text":"नाम बदलना है","intent":"change","field":"recipient"}
+{"lang":"hi","text":"नहीं","intent":"no"}
+{"lang":"hi","text":"हाँ, ठीक है","intent":"yes"}
+{"lang":"hi","text":"रद्द करो","intent":"cancel"}
+{"lang":"hi","text":"फिर बताइए","intent":"repeat"}
+{"lang":"as","text":"মোৰ বেলেঞ্চটো চাব বিচাৰোঁ","intent":"balance"}
+{"lang":"as","text":"মোৰ একাউণ্টত কিমান টকা আছে","intent":"balance"}
+{"lang":"as","text":"লেনদেনবোৰ দেখুৱাওক","intent":"history"}
+{"lang":"as","text":"কিউ আৰ স্কেন কৰিব লাগে","intent":"scan"}
+{"lang":"as","text":"মোৰ ছোৱালীলৈ পাঁচশ টকা পঠিয়াব লাগে","intent":"send","amount":500}
+{"lang":"as","text":"অনন্যালৈ ৫০০ টকা পঠিয়াওক","intent":"send","amount":500,"recipient":"Ananya Das"}
+{"lang":"as","text":"ৰাহুললৈ টকা পঠিয়াওক","intent":"send","recipient":"Rahul"}
+{"lang":"as","text":"এক্সিছ বেংকৰ পৰা পঠিয়াওক","intent":"send","bank":"axis"}
+{"lang":"as","text":"পৰিমাণ সলনি কৰিব বিচাৰোঁ","intent":"change","field":"amount"}
+{"lang":"as","text":"নাম সলনি কৰক","intent":"change","field":"recipient"}
+{"lang":"as","text":"হয়","intent":"yes"}
+{"lang":"as","text":"নহয়","intent":"no"}
+{"lang":"as","text":"বাদ দিয়ক","intent":"cancel"}
+{"lang":"as","text":"আকৌ কওক","intent":"repeat"}
+{"lang":"as","text":"পাঁচশ টকা Ananya লৈ send কৰিব","intent":"send","amount":500,"recipient":"Ananya Das"}
+{"lang":"hi","text":"Axis से राहुल को ₹500 भेजो","intent":"send","amount":500,"recipient":"Rahul","bank":"axis"}

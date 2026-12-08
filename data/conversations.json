@@ -1,0 +1,10 @@
+[
+  {"id":"as_payment_correction","type":"synthetic-development","lang":"as","turns":["মোৰ ছোৱালীলৈ পাঁচশ টকা পঠিয়াব লাগে","অনন্যা","হয়","এক্সিছ বেংক","পৰিমাণ সলনি কৰক","৮০০","হয়"],"expectedScreen":"review","requires":["contact confirmation","changed amount invalidates confirmation","explicit Pay tap","simulated biometric tap"]},
+  {"id":"hi_cancel","type":"synthetic-development","lang":"hi","turns":["राहुल को ५०० रुपये भेजो","राहुल","हाँ","रद्द करो"],"expectedScreen":"conversation","expectedStage":"ended"},
+  {"id":"en_balance","type":"synthetic-development","lang":"en","turns":["Check my balance"],"expectedScreen":"balances","requires":["balance hidden before separate verification"]},
+  {"id":"en_qr","type":"synthetic-development","lang":"en","turns":["Open the QR scanner"],"expectedScreen":"scanner"},
+  {"id":"hi_history","type":"synthetic-development","lang":"hi","turns":["मेरे लेनदेन दिखाओ"],"expectedScreen":"transactions"},
+  {"id":"network_failure","type":"synthetic-development","lang":"en","error":"STT 503","expectedRecovery":"typed and touch controls remain available"},
+  {"id":"model_failure","type":"synthetic-development","lang":"as","error":"TTS model load fails","expectedRecovery":"text remains visible; browser speech only if Assamese voice exists"},
+  {"id":"hesitation","type":"synthetic-development","lang":"en","turns":["I want to send, um, maybe five hundred","Ananya","No, Priya","Yes","HDFC"],"expectedBehavior":"clarify amount and recipient before review"}
+]

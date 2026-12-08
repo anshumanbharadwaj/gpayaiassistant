@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: munshi-voice-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    # Local TTS+STT models peak at ~1.95 GB RSS when all 3 languages are loaded.
+    # Use "pro" (4 GB RAM) for all 3 languages together, or "standard" (2 GB RAM) for 1-2 languages.
+    plan: pro
+    numInstances: 1
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "10000"
+      - key: MUNSHI_TTS_PROVIDER
+        value: local
+      - key: MUNSHI_STT_PROVIDER
+        value: local
+      - key: MUNSHI_TTS_DEVICE
+        value: cpu
+      - key: DEMO_PASSWORD
+        sync: false

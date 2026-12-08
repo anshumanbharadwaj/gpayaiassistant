@@ -1,0 +1,286 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Google Pay — Voice Assistance | Research Prototype</title><style>
+:root{color-scheme:dark;--bg:#141519;--surface:#26292f;--text:#f1f3f4;--muted:#c4c7cf;--blue:#a8c7fa;--primary:#4263ea;--line:#454850;--ink:#102d59}*{box-sizing:border-box}body{margin:0;background:#0b0d12;color:var(--text);font:16px Roboto,Arial,sans-serif;display:flex;justify-content:center;min-height:100dvh}button,input{font:inherit}button{color:inherit;cursor:pointer;border:0;background:none;min-height:44px}button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}button:hover{filter:brightness(1.12)}.phone{position:relative;width:100%;max-width:393px;height:100dvh;min-height:650px;max-height:950px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}.status{display:flex;justify-content:space-between;padding:11px 24px 8px;font-size:14px;flex-shrink:0}.prototype{font-size:10px;text-align:center;letter-spacing:.06em;color:#a4a9b2;background:#202126;padding:4px 6px;flex-shrink:0}.screen{flex:1;min-height:0;overflow:auto;scrollbar-width:none;display:flex;flex-direction:column}.screen::-webkit-scrollbar{display:none}.pad{padding:20px 22px}.home-top{background:#292b2f;padding:8px 16px 12px}.search{display:flex;align-items:center;gap:12px;margin-bottom:14px}.search button{background:#303237;border-radius:24px;flex:1;display:flex;align-items:center;gap:10px;padding:10px 14px;text-align:left;font-size:13px;color:var(--muted)}.avatar{width:52px;height:52px;border-radius:50%;display:inline-grid;place-items:center;background:#5266b9;font-size:24px;font-weight:500;flex-shrink:0;object-fit:cover}.avatar.small{width:32px;height:32px;font-size:14px}.offer{background:#33363a;border-radius:14px;min-height:137px;padding:16px 13px;position:relative;overflow:hidden}.offer strong{font-size:22px;line-height:1.2;display:block;max-width:245px}.offer p{color:var(--blue);font-size:15px;margin:16px 0 0}.flexcard{position:absolute;right:14px;top:12px;width:70px;height:112px;background:#edf0f1;border-radius:8px;color:#40464b;text-align:center;padding:10px 0;font-size:22px;overflow:hidden}.flexcard small{font-size:8px;display:block}.flexcard .shapes{position:absolute;bottom:0;width:100%;height:45px;background:#c6e9ae;display:flex;align-items:center;justify-content:center;gap:3px}.shapes i{height:25px;width:18px;background:#eac57e;border-radius:5px}.shapes i:nth-child(2){background:#8ec78d;align-self:end}.shapes i:nth-child(3){background:#daa3c0}.features{display:grid;grid-template-columns:repeat(4,1fr);padding:13px 9px 8px;gap:4px}.feature{display:flex;flex-direction:column;align-items:center;gap:8px;line-height:1.15;font-size:14px;white-space:pre-line;padding:0 0 4px}.tile{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:var(--primary)}.tile svg{width:28px;height:28px}.quick{display:flex;gap:8px;padding:10px 16px}.quick button{border:1px solid var(--line);border-radius:30px;flex:1;display:flex;align-items:center;text-align:left;padding:8px;gap:9px;font-size:13px}.quick .circle{width:36px;height:36px;border-radius:50%;background:#292f3b;display:grid;place-items:center}.quick strong{font-size:14px;display:block;margin-top:3px}.contacts{padding:8px 15px 4px}.contacts h2{font-size:22px;margin:9px 7px 17px;font-weight:500}.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 2px}.contact-grid button{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:13px;padding:0}.scanfloat{margin:12px auto 10px;background:#1759e9;border-radius:14px;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:48px;font-size:15px}.nav{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:#202126;flex-shrink:0;padding:7px 0 10px;min-height:74px}.nav button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;min-height:56px;padding:3px 0;position:relative}.nav .selected .navico{background:#185aab;width:55px;border-radius:17px}.navico{height:30px;display:grid;place-items:center}.nav .voice{margin-top:-15px;color:var(--blue)}.mic-icon{width:48px;height:48px;display:inline-grid;place-items:center;background:#202a3c;border-radius:50%;border:2px solid transparent;background:linear-gradient(#202a3c,#202a3c) padding-box,linear-gradient(110deg,#4285f4,#b4c5ff) border-box;flex-shrink:0}.mic-icon svg{width:26px;height:26px}.nav .mic-icon{box-shadow:0 0 0 5px #283349}.header{display:flex;justify-content:space-between;align-items:center;padding:6px 18px 10px;border-bottom:1px solid #30333a;min-height:57px;font-size:16px;color:var(--muted)}.header button{width:48px;display:grid;place-items:center}.call{padding:20px 22px 0;display:flex;flex-direction:column;flex:1;gap:16px}.state{color:var(--blue);font-size:15px;text-align:center;margin-top:8px}.question{font-size:28px;font-weight:500;text-align:center;line-height:1.2;margin:0 0 7px}.center{text-align:center}.muted{color:var(--muted);font-size:14px;line-height:1.45}.suggestions{display:grid;gap:10px;margin-top:0}.rowbtn,.bankrow{background:var(--surface);border-radius:16px;text-align:left;display:flex;align-items:center;gap:13px;min-height:55px;padding:12px 15px;width:100%;font-size:17px}.rowbtn svg{flex-shrink:0}.draft{background:var(--surface);border-radius:22px;padding:17px 18px 7px;margin:8px 0}.draft label{color:var(--muted);font-size:14px}.draft .amount{font-size:36px;font-weight:500;margin:5px 0 15px}.draft .drow{display:grid;grid-template-columns:50px 1fr;gap:6px;align-items:center;min-height:54px;border-top:1px solid var(--line)}.drow strong{font-size:17px;font-weight:500}.reassure{background:#202b36;color:#b8d2f8;font-size:14px;text-align:center;border-radius:13px;padding:13px;margin:0}.banklogo{display:grid;place-items:center;width:38px;height:38px;border:1px solid #7f8389;border-radius:50%;flex-shrink:0;background:#fff}.banklogo img{width:22px;height:24px;object-fit:contain;image-rendering:auto}.bankrow small{display:block;font-size:13px;color:var(--muted);margin-top:4px}.bankrow strong{font-weight:500}.choices{display:flex;gap:12px}.pill{border-radius:28px;background:#343740;min-height:52px;padding:13px 17px;font-size:16px;font-weight:500;flex:1}.primary{background:var(--blue);color:var(--ink)}.blue{background:var(--primary);color:white}.danger{background:#562b2c;color:#ffb4ab}.call-footer{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:14px 22px 14px;flex-shrink:0;background:var(--bg);border-top:1px solid #202126}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:14px}.controls .micbutton{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;font-size:13px;color:var(--blue)}.listening .mic-icon{animation:pulse 1.6s infinite}.speaking .mic-icon{box-shadow:0 0 0 5px #354764}@keyframes pulse{50%{box-shadow:0 0 0 9px #4285f433}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}.typed{display:flex;gap:6px;align-items:center}.typed input{flex:1;min-width:0;border:1px solid #535966;border-radius:24px;background:#202126;padding:12px 14px;color:var(--text);font-size:15px}.typed button{font-size:14px;color:var(--blue);padding:0 8px}.voicehint{font-size:12px;color:var(--muted);text-align:center;min-height:14px}.contactverify{display:flex;flex-direction:column;align-items:center;gap:9px;margin:3px 0 7px}.contactverify .avatar{width:68px;height:68px;font-size:30px}.contactverify strong{font-size:21px;font-weight:500}.nativeheader{display:flex;align-items:center;gap:14px;padding:8px 16px 10px}.nativeheader button{width:44px;font-size:26px}.nativeheader h1{font-size:22px;margin:0;font-weight:500}.nativebody{padding:18px 22px;display:flex;flex-direction:column;gap:16px;flex:1}.nativebody h2{font-size:20px;margin:0;font-weight:500}.nativebody p{margin:0}.bottom{margin-top:auto;padding:20px 22px;display:flex;flex-direction:column;gap:12px}.review-top{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 22px 32px}.review-top .large{font-size:38px;margin-top:12px}.sheet{margin-top:auto;background:var(--surface);border-radius:26px 26px 0 0;padding:12px 22px 24px;display:flex;flex-direction:column;gap:14px}.handle{width:45px;height:4px;background:#777a83;border-radius:2px;align-self:center;margin-bottom:6px}.sheet h2{font-size:21px;margin:0;font-weight:500}.sheet .big{font-size:37px;font-weight:500}.separator{height:1px;background:var(--line)}.face{display:grid;place-items:center;margin:25px auto;color:#5275ff}.face svg{width:166px;height:166px}.authbody{flex:1;display:flex;flex-direction:column;text-align:center;padding:32px 22px;gap:14px;justify-content:center}.authbody h1{font-size:23px;margin:0;font-weight:500}.authbody h2{font-size:24px;margin:0;font-weight:500}.success{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center}.check{width:88px;height:88px;border-radius:50%;background:#0d58cf;display:grid;place-items:center;font-size:56px;color:white;margin-bottom:25px}.big{font-size:36px}.account{border:1px solid var(--line);border-radius:17px;padding:16px;display:flex;flex-direction:column;gap:12px}.account .bankrow{background:none;padding:0;min-height:44px}.account .value{display:flex;justify-content:space-between;align-items:center;font-size:20px}.txn{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid #30333a}.txn .avatar{width:38px;height:38px;font-size:18px}.txn .name{flex:1}.txn small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.green{color:#65d88d}.scanner{flex:1;display:flex;flex-direction:column;background:#101318;position:relative;overflow:hidden}.scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.65}.scan-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:22px;padding:22px}.scanbox{height:250px;width:250px;max-width:90%;border:4px solid #86a7fa;border-radius:26px;display:grid;place-items:center;background:#11131855}.scanbox svg{width:110px;height:110px;opacity:.55}.scanfoot{position:relative;z-index:1;background:#f1f3f4;color:#141519;border-radius:24px 24px 0 0;padding:22px;text-align:center}.scanfoot p{font-size:13px;margin:8px 0}.notice{padding:14px;background:#202b36;border-radius:14px;color:#b8d2f8;font-size:14px;line-height:1.4}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0)}@media(min-width:650px){body{align-items:center;padding:18px}.phone{height:min(852px,calc(100dvh - 36px));border:1px solid #343740;border-radius:26px;box-shadow:0 20px 90px #0009}}@media(max-height:740px){.call{gap:10px;padding-top:10px}.question{font-size:24px}.draft{padding:12px 16px 5px;margin:0}.draft .amount{font-size:30px;margin:4px 0 7px}.draft .drow{min-height:42px}.call-footer{padding:9px 16px}.suggestions{gap:6px}.rowbtn,.bankrow{min-height:48px;padding:9px 12px}.offer{min-height:123px}.tile{width:52px;height:52px}.contacts h2{margin-bottom:10px}.contact-grid{gap:10px}.contact-grid .avatar{width:44px;height:44px}.scanfloat{margin:8px auto}}
+
+.langchoice{display:flex;flex-direction:column;gap:14px;margin:24px 20px}.langchoice button{padding:18px;border:1px solid var(--line);background:var(--surface);border-radius:18px;text-align:left;color:var(--text);font-size:20px}.langchoice small{display:block;font-size:13px;color:var(--muted);margin-top:5px}.langmenu{display:flex;justify-content:center;margin:10px 0}.langmenu select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:15px}.voicehint{overflow-wrap:anywhere}
+</style><link rel="stylesheet" href="/public/assets/voice.css"></head><body><main class="phone" id="app" aria-label="Google Pay voice assistance research prototype"></main><script type="module">
+'use strict';
+// Vector geometry exported from the supplied Figma file (dark homepage and source GPay layers).
+const paths={
+search:['21','M17.15 18.375L11.6375 12.8625C10.7 13.6 9.6 14 8.3125 14A5.6875 5.6875 0 1 1 14 8.3125C14 9.6 13.6 10.7 12.8625 11.6375L18.375 17.15Z M8.3125 12.25A3.9375 3.9375 0 1 0 8.3125 4.375A3.9375 3.9375 0 0 0 8.3125 12.25Z'],
+qr:['26','M1.33398 7.16537V1.33203H7.16732V3.66536H3.66732V7.16537H1.33398ZM1.33398 24.6654V18.832H3.66732V22.332H7.16732V24.6654H1.33398ZM18.834 24.6654V22.332H22.334V18.832H24.6673V24.6654H18.834ZM22.334 7.16537V3.66536H18.834V1.33203H24.6673V7.16537H22.334ZM19.4173 19.4154H21.1673V21.1654H19.4173V19.4154ZM19.4173 15.9154H21.1673V17.6654H19.4173V15.9154ZM17.6673 17.6654H19.4173V19.4154H17.6673V17.6654ZM15.9173 19.4154H17.6673V21.1654H15.9173V19.4154ZM14.1673 17.6654H15.9173V19.4154H14.1673V17.6654ZM17.6673 14.1654H19.4173V15.9154H17.6673V14.1654ZM15.9173 15.9154H17.6673V17.6654H15.9173V15.9154ZM14.1673 14.1654H15.9173V15.9154H14.1673V14.1654ZM21.1673 4.83203V11.832H14.1673V4.83203H21.1673ZM11.834 14.1654V21.1654H4.83398V14.1654H11.834ZM11.834 4.83203V11.832H4.83398V4.83203H11.834ZM10.084 19.4154V15.9154H6.58398V19.4154H10.084ZM10.084 10.082V6.58203H6.58398V10.082H10.084ZM19.4173 10.082V6.58203H15.9173V10.082H19.4173Z'],
+pay:['26','M13.7778 2V4.22222H3.22222V21.7778H18.7778V14.2222H21V22.8889C21 23.1836 20.8829 23.4662 20.6746 23.6746C20.4662 23.8829 20.1836 24 19.8889 24H2.11111C1.81643 24 1.53381 23.8829 1.32544 23.6746C1.11706 23.4662 1 23.1836 1 22.8889V3.11111C1 2.81643 1.11706 2.53381 1.32544 2.32544C1.53381 2.11706 1.81643 2 2.11111 2H13.7778Z M14.2995 8.97266V10.5052H12.3853C12.5348 10.7507 12.6477 11.0164 12.7217 11.2941H14.2995V12.8266H12.7199C12.5526 13.464 12.1855 14.0343 11.6652 14.4516C11.1749 14.8449 10.5772 15.0823 9.95138 15.1362L9.68206 15.148H9.49435L13.04 18.6302H10.8382L10.7847 18.5767L7.42773 15.2804V13.6155H9.68115C10.009 13.6148 10.3286 13.5141 10.5952 13.3281C10.7853 13.1954 10.9408 13.0235 11.0541 12.8266H7.42773V11.2941H11.0532C10.7811 10.8243 10.2715 10.5053 9.68206 10.5052H7.42773V8.97266H14.2995Z M16.5814 7.44411L18.7703 5.25522L18.7703 11.2547L20.9922 11.2547L20.9922 5.25522L23.1811 7.44411L24.7524 5.87276L19.8812 1.00158L15.01 5.87276L16.5814 7.44411Z'],
+bank:['26','M12.4577 3.53036L18.1018 6.4987H6.81352L12.4577 3.53036ZM12.4577 1.08203L2.16602 6.4987V8.66536H22.7493V6.4987L12.4577 1.08203Z M17.3327 10.832V18.4154H20.5827V10.832M2.16602 23.832H22.7493V20.582H2.16602M10.8327 10.832V18.4154H14.0827V10.832M4.33268 10.832V18.4154H7.58268V10.832Z'],
+mobile:['26','M17.875 1.625H8.125C6.78 1.625 5.6875 2.72 5.6875 4.0625V21.9375C5.6875 23.28 6.78 24.375 8.125 24.375H17.875C19.22 24.375 20.3125 23.28 20.3125 21.9375V4.0625C20.3125 2.72 19.22 1.625 17.875 1.625ZM7.3125 6.5H18.6875V19.5H7.3125V6.5ZM8.125 3.25H17.875Q18.6875 3.25 18.6875 4.0625V4.875H7.3125V4.0625Q7.3125 3.25 8.125 3.25ZM17.875 22.75H8.125Q7.3125 22.75 7.3125 21.9375V21.125H18.6875V21.9375Q18.6875 22.75 17.875 22.75Z M12.5673 17.3346L15.1673 12.1346H13.434V8.66797L10.834 13.868H12.5673V17.3346Z'],
+history:['20','M11.5 1C6.53 1 2.5 5.03 2.5 10H-0.5L3.39 13.89L3.46 14.03L7.5 10H4.5C4.5 6.13 7.63 3 11.5 3C15.37 3 18.5 6.13 18.5 10C18.5 13.87 15.37 17 11.5 17C9.57 17 7.82 16.21 6.56 14.94L5.14 16.36C6.77 17.99 9.01 19 11.5 19C16.47 19 20.5 14.97 20.5 10C20.5 5.03 16.47 1 11.5 1ZM10.5 6V11L14.78 13.54L15.5 12.33L12 10.25V6H10.5Z'],
+home:['24','M4 21V9L12 3L20 9V21H14V14H10V21H4Z'],more:['24','M6.34231 7.75619L4.92831 9.17019L11.9983 16.2422L19.0703 9.17019L17.6563 7.75619L11.9993 13.4132L6.34231 7.75619Z'],close:['24','M6.4 19L5 17.6L10.6 12L5 6.4L6.4 5L12 10.6L17.6 5L19 6.4L13.4 12L19 17.6L17.6 19L12 13.4L6.4 19Z'],mic:['24','M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14ZM17 11C17 13.76 14.76 16 12 16C9.24 16 7 13.76 7 11H5C5 14.53 7.61 17.43 11 17.92V21H13V17.92C16.39 17.43 19 14.53 19 11H17Z']};
+function icon(n,color='currentColor',size=24){if(n==='money')return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 7.5H15M9 10.278H15M13.25 17.5L9 13.056H10.5C13.834 13.056 13.834 7.5 10.5 7.5"/></svg>`;if(n==='discover')return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8V6C9 4.34 10.34 3 12 3C13.66 3 15 4.34 15 6V8M5 8H19L21 21H3L5 8Z"/></svg>`;const [v,d]=paths[n]||paths.more;return `<svg width="${size}" height="${size}" viewBox="0 0 ${v} ${v}" aria-hidden="true"><path fill="${color}" fill-rule="evenodd" d="${d}"/></svg>`}
+const logos={hdfc:'iVBORw0KGgoAAAANSUhEUgAAABAAAAATCAYAAACZZ43PAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAZxJREFUeAHNUUtLAlEU/sZXSZqmBRKCJi2kPyC1iGjRqlWL1i2CahOFLQKJ3ES0bdtCgqBWbYPaRKsWRRbYIoxGW+QjH5kyE+JMZ3wx42iPVX1w5p77ne989547wL+BCBxQcC0RKAMbbfi9Rp+ukQiUM0A3pXcUnMTRPkHBUMOt7CwfI+trogIckYlIYgc639Jd14RUN1DAt9sLQTuj4HKVQ0SXVdL2BrzeTJWQgsumj9tJNbJkkWYbkuZGW6VRpBoraWi3qjIgBClOOr6BvfoGTklDEVCNQI/jIHcvU2U1tBXOFAZa7kOqiDXNpcpAgeuFF/pO4QdQGdDRa/RLi1JO853XuYn6amW+MyCBX7YVJYq4TXx5g0F//xIXCdsEnpUX7/X2pLSOlDM7LTwLs9eFp61YzcCgn2YnZ7eNwwMolnj0WYyIxvK4uoljZX4MpxePeMuVMD7qwWuew0P4GYhm5qhzvzkCz5eRSBWg02oQSaVReOfRbdAimSrC47JBcFph6ulCNJ6FxWSQj0xwr7tpGjd+BV0YbDCPP8cnEayKg3h0eJIAAAAASUVORK5CYII=',axis:'iVBORw0KGgoAAAANSUhEUgAAABAAAAAPCAYAAADtc08vAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAWxJREFUeAGlkc9LAkEUx9/szm7qyVsEgd6aAv+BKOoaFOQKYaRodaqLty5etk5F1+5tSqdFRTp37ipRZBTkoUtC4K3Sdl7jQjpb+AvfYYc33+98+L63AH2qEDKmYEApfVV/wCzNpnb7WUgvocTiYQTtRRje4FNl0ZrVGCkBIs25J8AkDzgHIyUosGRaCOcdGJAW0XHauM3XBwJK4XQQfd8VIYUk241Rzc3DMCMoPp7xPgaY+NI2YZgR2osDoI8isg6d+GDFqvntXgAqN0ioKT569wKaAnZtzyUW3XQEuc61+tqD9fQvQZFtrQrLlQcIJKsQvoBIVrqZSQNbTiT2fPnqQqVpzrzhSM2JfJwA0n3R8C4Vg0RVD39bF1CeSe39XRyoYG7YthOtWjXx6NTLxh2bpZddQHtxnDhHss4RysZ97qLj99NjBHz38h2zfVJOtHUF4U7+Hf6mnpHN0YrVKLBEVnji8n2RJZdg3PoBwp51rFffuPIAAAAASUVORK5CYII='};
+const contacts=[['Ananya Das','#536d94'],['Nandana','#558b2f'],['Jacob','#8056e9'],['Tejas','#6b7d90'],['Ajeet','#8f37dc'],['Rahul','#627c78'],['Priya','#a57c8e']];let accounts=[{id:'hdfc',name:'HDFC Bank',last:'5602',balance:null},{id:'axis',name:'Axis Bank',last:'4066',balance:null}];let txns=[{name:'Emerson Bator',amount:-40,date:'15 October'},{name:'Kaylynn Press',amount:-72,date:'15 October'},{name:'Abram Dokidis',amount:-450,date:'12 October'},{name:'Flipkart',amount:-665,date:'10 October'},{name:'Marley',amount:1000,date:'10 October'}];
+
+import {ConversationMic} from '/public/lib/microphone.mjs';
+import {showVoiceBars,updateVoiceLevel} from '/public/assets/voice-orb.js';
+import {SpeechOutput} from '/public/lib/speech.mjs';
+const app=document.querySelector('#app');
+let screen='home',stage='start',draft={amount:null,recipient:null,bank:null},candidate=null,confirmed=false,paid=null,authPurpose='',revealed=false,message='',voiceState='idle',stream=null,voiceEnabled=true,voiceSession=false;
+let sttController=null;
+let lastHeard='';
+let lang='en';
+try{const saved=localStorage.getItem('munshi_language');if(['as','hi','en'].includes(saved))lang=saved}catch{}
+
+const currency=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});const bankName=b=>b?`${b.name} ••${b.last}`:'Not selected yet';const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const safe=escapeHtml;const mic=()=>`<span class="mic-icon">${icon('mic','#fff',26)}</span>`;const logo=b=>`<span class="banklogo"><img alt="" src="data:image/png;base64,${logos[b.id]}"></span>`;const avatar=(name,col='#536d94',small=false)=>`<span class="avatar ${small?'small':''}" style="background:${col}">${safe(name[0]||'?')}</span>`;const btn=(action,label,cls='pill')=>`<button class="${cls}" data-action="${action}">${safe(label)}</button>`;const header=(title,back='home')=>`<div class="nativeheader"><button data-action="${back}" aria-label="Back">‹</button><h1>${safe(title)}</h1></div>`;const status=()=>`<div class="status"><span>2:21</span><span>5G&nbsp; 88%</span></div><div class="prototype">RESEARCH PROTOTYPE · NO REAL MONEY</div>`;const faceIcon=`<div class="face"><svg viewBox="0 0 112 112" fill="none" aria-hidden="true"><path d="M13 35V20a7 7 0 0 1 7-7h15M77 13h15a7 7 0 0 1 7 7v15M99 77v15a7 7 0 0 1-7 7H77M35 99H20a7 7 0 0 1-7-7V77" stroke="#5275ff" stroke-width="3" stroke-linecap="round"/><circle cx="56" cy="48" r="19" fill="#263342" stroke="#5275ff" stroke-width="2"/><path d="M26 86c4-15 16-22 30-22s26 7 30 22" fill="#263342" stroke="#5275ff" stroke-width="2"/><path d="M49 48h.1m14 0h.1M50 56q6 5 12 0" stroke="#5275ff" stroke-width="2" stroke-linecap="round"/></svg></div>`;
+function home(){return `<div class="screen"><div class="home-top"><div class="search"><button data-action="payManual">${icon('search')}Pay by name or phone number</button>${avatar('M','#7a6272',true)}</div><div class="offer"><strong>Get up to ₹2,500<br>welcome rewards</strong><p>Apply for Flex →</p><div class="flexcard">Flex<small>by Google Pay</small><div class="shapes"><i></i><i></i><i></i></div></div></div></div><div class="features">${[['qr','Scan any\nQR code','scanner'],['pay','Pay\nanyone','payManual'],['bank','Bank\ntransfer','payManual'],['mobile','Mobile\nrecharge','unsupported']].map(([i,t,a])=>`<button class="feature" data-action="${a}"><span class="tile">${icon(i,'white',28)}</span>${safe(t)}</button>`).join('')}</div><div class="quick"><button data-action="balances"><span class="circle">${icon('bank','#a8c7fa',21)}</span><span>Bank balance<strong>Check</strong></span></button><button data-action="transactions"><span class="circle">${icon('history','#65d88d',21)}</span><span>Transactions<strong>See all</strong></span></button></div><div class="contacts"><h2>Send money</h2><div class="contact-grid">${contacts.map(([n,c],i)=>`<button data-action="contact:${i}">${avatar(n,c)}<span>${safe(n.split(' ')[0])}</span></button>`).join('')}<button data-action="payManual"><span class="avatar" style="background:#25272d;border:1px solid #666a73">${icon('more')}</span>More</button></div></div><button class="scanfloat" data-action="scanner">${icon('qr','white',24)}Scan QR</button>${message?`<div class="notice" style="margin:0 16px 10px">${safe(message)}</div>`:''}</div><nav class="nav" aria-label="Google Pay navigation"><button class="selected" data-action="home"><span class="navico">${icon('home')}</span>Home</button><button data-action="money"><span class="navico">${icon('money')}</span>Money</button><button class="voice" data-action="voice" aria-label="Activate voice help">${mic()}Voice</button><button data-action="unsupported"><span class="navico">${icon('discover')}</span>Discover</button><button data-action="profile">${avatar('M','#7a6272',true)}You</button></nav>`}
+function paymentDraft(){return `<div class="draft"><label>Payment details</label><div class="amount">${draft.amount?currency(draft.amount):'Amount not entered'}</div><div class="drow"><label>To</label><strong>${safe(draft.recipient||'Not selected yet')}</strong></div><div class="drow"><label>From</label><strong>${safe(bankName(draft.bank))}</strong></div></div>`}
+function bankRows(){return accounts.map(b=>`<button class="bankrow" data-action="bank:${b.id}">${logo(b)}<span><strong>${safe(bankName(b))}</strong><small>Savings account</small></span></button>`).join('')}
+const prompts={start:'How can I help you today?',amount:'How much would you like to send?',recipient:"What is the recipient’s name?",daughter:"What is your daughter's name?",confirmContact:'Is this the person you want to pay?',bank:'Which bank account would you like to use?',confirm:'Are these details correct?',correct:'What would you like to change?',ended:'No money was sent.'};
+function currentQuestion(){return tr(message||prompts[stage]||prompts.start)}
+function conversation(){
+  const shortcuts = [
+    ['pay','Send money','say:send money'], ['bank','Balance','balances'],
+    ['qr','Scan QR','scanner'], ['history','Transactions','transactions'],
+    ['pay','Contacts','say:show contacts']
+  ];
+  const contactList = contacts.map(([name,colour],index) =>
+    `<button class="rowbtn" data-action="chooseContact:${index}">${avatar(name,colour,true)}${safe(name)}</button>`
+  ).join('');
+  let content = '';
+  if(stage==='start'){
+    content=`<div class="voice-shortcuts">${shortcuts.map(([image,label,action]) =>
+      `<button data-action="${action}">${icon(image,'currentColor',20)}<span>${label}</span></button>`).join('')}</div>`;
+  }else if(stage==='confirmContact'){
+    const contact=contacts.find(([name])=>name===candidate);
+    content=`<div class="contactverify">${avatar(candidate||'?',contact?.[1])}<strong>${safe(candidate)}</strong></div>
+      <div class="choices">${btn('say:no','Choose another')}${btn('say:yes','Yes','pill primary')}</div>`;
+  }else if(stage==='bank'){
+    content=`<div class="suggestions">${bankRows()}</div>`;
+  }else if(stage==='confirm'){
+    content=paymentDraft()+`<div class="choices">${btn('correct','Edit')}${btn('say:yes','Review payment','pill primary')}</div>`;
+  }else if(stage==='correct'){
+    content=`<div class="suggestions">${btn('change:amount','Amount','rowbtn')}${btn('change:recipient','Recipient','rowbtn')}${btn('change:bank','Bank account','rowbtn')}</div>`;
+  }else if(stage==='recipient'||stage==='daughter'){
+    content=`<div class="suggestions" aria-label="Payment contacts">${contactList}</div>`;
+  }else if(stage==='amount'){
+    content=btn('say:500','₹500 · Demo amount','rowbtn');
+  }
+  const ended=stage==='ended';
+  return `<div class="header voice-header"><span class="voice-brand">${mic()}<span>Munshi</span></span>${ended?'':languageMenu()}</div>
+    <div class="screen voice-screen"><section class="call voice-call">
+      ${ended?'':`<div class="voice-art" id="voiceArt" data-phase="${voiceState}" aria-hidden="true">
+        <div id="voiceBars"></div>
+      </div><div class="state voice-status" id="vstate" role="status"></div>`}
+      <h1 class="question" aria-live="polite">${safe(currentQuestion())}</h1>
+      ${ended?btn('home','Back to home','pill primary'):content}
+    </section></div>
+    ${ended?'':`<footer class="call-footer voice-footer">
+      <div class="controls voice-controls">
+        <button data-action="repeat"><span aria-hidden="true">↻</span>Repeat</button>
+        <button class="micbutton" data-action="mic" aria-label="Start microphone">${mic()}<span id="miclabel">Start voice</span></button>
+        <button class="voice-end" data-action="end">${icon('close')}End</button>
+      </div>
+      <details class="voice-type"><summary>Type instead</summary>${lastHeard?`<p class="heard-text">Heard: ${safe(lastHeard)}</p>`:''}<form class="typed" id="commandForm"><label class="sr-only" for="command">Type a response</label><input id="command" autocomplete="off" placeholder="Type a response" maxlength="150"><button type="submit">Send</button></form></details>
+      <div class="voicehint" id="voicehint" role="status"></div>
+    </footer>`}`;
+}
+function review(){return `<div class="screen"><div class="nativeheader"><button data-action="cancelPay" aria-label="Cancel payment">${icon('close')}</button></div><div class="review-top">${avatar(draft.recipient||'A')}<div>Paying ${safe(draft.recipient?.split(' ')[0])}</div><span class="muted">Banking name · ${safe(draft.recipient)}</span><span class="large">${currency(draft.amount)}</span></div><div class="sheet"><div class="handle"></div><h2>Review payment</h2><div class="big">${currency(draft.amount)}</div><div>To ${safe(draft.recipient)}</div><div class="separator"></div><div class="bankrow" style="padding:0;background:none">${logo(draft.bank)}<span><strong>${safe(bankName(draft.bank))}</strong><small>Paying from your savings account</small></span></div><div class="choices">${btn('cancelPay','Cancel')}${btn('pay','Pay '+currency(draft.amount),'pill primary')}</div><div class="muted center">You'll verify with your face next (demo).</div></div></div>`}
+function auth(){const payment=authPurpose==='pay';return `<div class="screen">${header('',payment?'cancelPay':'balances')}<div class="authbody"><h1>${payment?'Verify payment with your face':'Verify with your face'}</h1><h2>${payment?currency(draft.amount)+' to '+safe(draft.recipient):'View your bank balances'}</h2><div class="muted">${payment?'From '+safe(bankName(draft.bank)):'Your linked accounts'}</div>${faceIcon}<p>Look at the camera and hold still.</p><div class="muted">Voice assistant paused · Microphone off</div><div class="notice">Simulation only. No camera or biometric data is collected for verification.</div></div><div class="bottom">${btn('verify','Verify face (demo)','pill blue')}${btn(payment?'cancelPay':'balances',payment?'Cancel payment':'Cancel','pill')}<span class="muted center">Simulated verification only</span></div></div>`}
+function balanceScreen(){return `<div class="screen">${header('Bank balance')}<div class="nativebody"><h2>Your linked accounts</h2><p class="muted">${revealed?'Verified · Available balances':'Balances hidden until you verify your face.'}</p>${accounts.map(b=>`<div class="account"><div class="bankrow">${logo(b)}<span><strong>${safe(bankName(b))}</strong><small>Savings account</small></span></div><div class="value"><span class="muted">Available balance</span><strong>${revealed?currency(b.balance):'••••••'}</strong></div></div>`).join('')}${revealed?'<p class="muted center">No money was transferred.</p>':''}</div>${revealed?'':`<div class="bottom">${btn('verifyBalance','Verify with face','pill blue')}</div>`}</div>`}
+function transactions(){return `<div class="screen">${header('Transaction history')}<div class="nativebody"><p class="muted">Recent UPI activity · Demo records</p>${txns.map(t=>`<div class="txn">${avatar(t.name)}<div class="name">${safe(t.name)}<small>${safe(t.date)}</small></div><strong class="${t.amount>0?'green':''}">${t.amount>0?'+ ':''}${currency(Math.abs(t.amount))}</strong></div>`).join('')}</div></div>`}
+function scanner(){return `<div class="scanner"><video id="camera" autoplay playsinline muted hidden></video><div class="nativeheader" style="z-index:2"><button data-action="home" aria-label="Close scanner">${icon('close')}</button><h1>Scan QR</h1></div><div class="scan-content"><div class="scanbox">${icon('qr','white',110)}</div><p class="center" id="scanstatus">Position a QR code inside the frame.</p>${btn('camera','Enable camera','pill')}${btn('demoQR','Use sample QR (demo)','pill primary')}</div><div class="scanfoot"><strong>Scan any QR code to pay</strong><p>Google Pay · PhonePe · UPI</p><small>Prototype scanner: preview only, no real QR payment.</small></div></div>`}
+function success(){return `<div class="screen">${header('Payment successful')}<div class="success"><div class="check">✓</div><div class="big">${currency(paid?.amount||0)}</div><div class="muted">Paid to</div><h2 style="margin:0;font-weight:500">${safe(paid?.recipient)}</h2><div class="muted">From ${safe(bankName(paid?.bank))}</div><div class="notice">Simulated payment successful. No real money was sent.</div></div><div class="bottom">${btn('home','Done','pill primary')}${btn('transactions','View transactions','pill')}</div></div>`}
+function profile(){return `<div class="screen">${header('You')}<div class="nativebody"><h2>Research prototype</h2><p class="muted">All accounts, balances and payments are fictional. No real credentials are required.</p>${btn('changeLanguage','Change voice language','rowbtn')}${btn('toggleVoice',voiceEnabled?'Turn spoken responses off':'Turn spoken responses on','rowbtn')}${btn('reset','Reset demo data','rowbtn')}${btn('home','Return to Google Pay','pill primary')}</div></div>`}
+function render(){app.innerHTML=status()+({home,conversation,review,auth,balances:balanceScreen,transactions,scanner,success,profile,language:languageScreen}[screen]||home)();const select=document.getElementById('voiceLanguage');if(select)select.onchange=()=>setLanguage(select.value);const form=document.getElementById('commandForm');updateVoice();if(form)form.addEventListener('submit',e=>{e.preventDefault();const el=document.getElementById('command');const v=el.value.trim();if(v)handle(v)});}
+const translations={
+'How can I help you today?':['নমস্কাৰ! কওকচোন, আজি আপুনি কি কৰিব বিচাৰে?','नमस्ते! बताइए, आज मैं आपकी क्या मदद कर सकती हूँ?'],
+'How much would you like to send?':['আপুনি কিমান টকা পঠিয়াব বিচাৰে?','आप कितने रुपये भेजना चाहेंगे?'],
+'What is the recipient’s name?':['যালৈ টকা পঠিয়াব বিচাৰে, তেওঁৰ নাম কি?','आप किसे पैसे भेजना चाहते हैं? उनका नाम बताइए।'],
+"What is your daughter's name?":["আপোনাৰ ছোৱালীজনীৰ নামটো কওকচোন।",'आपकी बेटी का नाम क्या है?'],
+'Is this your daughter?':['এওঁ আপোনাৰ ছোৱালী হয়নে?','क्या ये आपकी बेटी हैं?'],
+'Is this the person you want to pay?':['আপুনি এওঁলৈ টকা পঠিয়াব বিচাৰে নেকি?','क्या आप इन्हें पैसे भेजना चाहते हैं?'],
+'Which bank account would you like to use?':['কোনটো বেংক একাউণ্টৰ পৰা টকা পঠিয়াব বিচাৰে?','आप किस बैंक खाते से पैसे भेजना चाहेंगे?'],
+'Are these details correct?':['এবাৰ নাম, টকাৰ পৰিমাণ আৰু বেংকটো চাই লওক। সকলো ঠিক আছেনে?','एक बार नाम, रकम और बैंक देख लीजिए। क्या सब सही है?'],
+'What would you like to change?':['আপুনি কি সলনি কৰিব বিচাৰে?','आप क्या बदलना चाहेंगे?'],
+'No money was sent.':['কোনো টকা পঠিওৱা হোৱা নাই।','कोई पैसा नहीं भेजा गया है।'],
+'I can help you send money, check a balance, scan a QR code or view transactions. Which would you like?':['মই টকা পঠিয়াবলৈ, বেলেঞ্চ চাবলৈ, কিউ আৰ ক’ড স্কেন কৰিবলৈ আৰু লেনদেন চাবলৈ সহায় কৰিব পাৰোঁ। আপুনি কি কৰিব বিচাৰে?','मैं पैसे भेजने, बैलेंस देखने, क्यूआर कोड स्कैन करने और लेनदेन देखने में मदद कर सकती हूँ। आप क्या करना चाहेंगे?'],
+'Please say or type a valid amount, up to ₹100,000.':['এক লাখ টকাৰ ভিতৰত সঠিক পৰিমাণটো কওকচোন।','एक लाख रुपये तक की सही रकम बताइए।'],
+"I couldn't find that contact. Could you say the name again?":["নামটো বিচাৰি নাপালোঁ। আকৌ এবাৰ ক'ব পাৰিবনে?",'मुझे वह नाम नहीं मिला। क्या आप नाम फिर बता सकते हैं?'],
+'Please confirm the person, or say another name.':['এওঁ হয়নে, নে আন কাৰোবালৈ টকা পঠিয়াব?','क्या यही व्यक्ति हैं, या आप किसी और को पैसे भेजना चाहते हैं?'],
+'Please choose HDFC Bank or Axis Bank.':['এইচ ডি এফ চি নে এক্সিছ বেংক, কোনটো বাছি ল’ব?','एचडीएफसी बैंक या एक्सिस बैंक में से एक चुनिए।'],
+'Please confirm these details, or choose Change details.':['সকলো ঠিক আছেনে? সলনি কৰিব বিচাৰিলে কওকচোন।','क्या ये जानकारी सही है? कुछ बदलना है तो बताइए।'],
+'Would you like to change the amount, person or bank account?':['টকাৰ পৰিমাণ, নাম নে বেংক একাউণ্ট সলনি কৰিব বিচাৰে?','आप रकम, नाम या बैंक खाता बदलना चाहेंगे?'],
+'There is not enough demo balance. Choose another bank account.':['এই নমুনা একাউণ্টত যথেষ্ট টকা নাই। আন এটা একাউণ্ট বাছি লওক।','इस डेमो खाते में पर्याप्त पैसे नहीं हैं। दूसरा खाता चुनिए।'],
+'Your linked accounts are here. Verify to view your balances. No money will be transferred.':['আপোনাৰ বেংক একাউণ্টকেইটা দেখুৱাইছোঁ। বেলেঞ্চ চাবলৈ পৰিচয় নিশ্চিত কৰক। কোনো টকা পঠিওৱা নহ’ব।','ये आपके बैंक खाते हैं। बैलेंस देखने के लिए पहचान की पुष्टि कीजिए। कोई पैसा नहीं भेजा जाएगा।'],
+'Here is your transaction history.':['এইয়া আপোনাৰ লেনদেনৰ তালিকা।','ये आपके पिछले लेनदेन हैं।'],
+'The scanner is open. Use the sample QR for this demo.':['স্কেনাৰটো খোলা হৈছে। এই পৰীক্ষাৰ বাবে নমুনা কিউ আৰ ক’ড ব্যৱহাৰ কৰক।','स्कैनर खुल गया है। इस डेमो के लिए नमूना क्यूआर कोड इस्तेमाल कीजिए।'],
+'Please check the name and amount. No money has been sent yet.':['এবাৰ নামটো আৰু টকাৰ পৰিমাণটো চাই লওক। এতিয়াও টকা পঠিওৱা হোৱা নাই।','एक बार नाम और रकम देख लीजिए। अभी तक कोई पैसा नहीं भेजा गया है।'],
+'I heard more than one name. Which person do you mean?':['এটাতকৈ বেছি নাম শুনিলোঁ। কোনজনক বুজাইছে?','मैंने एक से ज़्यादा नाम सुने। आप किसे कहना चाहते हैं?']};
+function tr(t){return lang==='en'?t:(translations[t]?.[lang==='as'?0:1]||t)}
+function languageMenu(){return `<div class="langmenu"><select id="voiceLanguage" aria-label="Voice language">${[['as','অসমীয়া'],['hi','हिन्दी'],['en','English']].map(([v,l])=>`<option value="${v}" ${lang===v?'selected':''}>${l}</option>`).join('')}</select></div>`}
+function languageScreen(){return `<div class="screen">${header('Voice language')}<div class="nativebody"><h2>Choose your language</h2><p class="muted">Select the language you want to speak. Microphone audio is processed locally by default. Use fictional information only.</p></div><div class="langchoice"><button data-action="lang:as">অসমীয়া<small>Assamese</small></button><button data-action="lang:hi">हिन्दी<small>Hindi</small></button><button data-action="lang:en">English<small>Indian English</small></button></div></div>`}
+
+function hint(t){const el=document.getElementById('voicehint');if(el)el.textContent=t;else if(screen!=='home'){let n=document.querySelector('.audio-error');if(!n){n=document.createElement('p');n.className='notice audio-error';app.append(n)}n.textContent=t}}
+function updateVoice(){
+  const art = document.getElementById('voiceArt');
+  if(art)art.dataset.phase=voiceState;
+  showVoiceBars(document.getElementById('voiceBars'),voiceState);
+  const status = document.getElementById('vstate');
+  const label = document.getElementById('miclabel');
+  const button = document.querySelector('.micbutton');
+  const labels = {
+    listening:'Listening to you…', speaking:'Assistant speaking',
+    connecting:'Connecting microphone…', processing:'Understanding your request…'
+  };
+  if(status)status.textContent=labels[voiceState] || (voiceSession?'Voice on':'Microphone off');
+  if(label)label.textContent=voiceSession?'Mic on · Stop':'Start voice';
+  if(button){
+    button.classList.toggle('listening',voiceState==='listening');
+    button.classList.toggle('speaking',voiceState==='speaking');
+    button.setAttribute('aria-label',voiceSession?'Stop microphone':'Start microphone');
+  }
+}
+const speaker = new SpeechOutput(state => {voiceState=state;updateVoice()}, hint);
+const micCapture = new ConversationMic(transcribe, microphoneError);
+micCapture.onLevel = updateVoiceLevel;
+let micProblem = '';
+let actionSequence = 0;
+let actionPending = false;
+let sessionSequence = 0;
+
+function microphoneError(error){
+  endVoice();
+  const cause = {
+    NotAllowedError:'Allow microphone access for this browser and page, then tap Start voice.',
+    NotFoundError:'No microphone was found. Connect one, then tap Start voice.',
+    NotReadableError:'The microphone could not be opened. Check the input device and try again.'
+  }[error.name] || error.message;
+  micProblem=cause + ' You can also type or choose a contact.';
+  hint(micProblem);
+}
+
+function pauseTurn(){
+  micCapture.pause();
+  sttController?.abort();
+  sttController=null;
+  speaker.stop();
+}
+
+function endVoice(){
+  sessionSequence++;
+  voiceSession=false;
+  pauseTurn();
+  micCapture.close();
+  updateVoice();
+}
+
+function continueListening(){
+  if(!voiceSession || actionPending || screen!=='conversation' || stage==='ended') return;
+  if(!micCapture.listen()) return;
+  voiceState='listening';
+  updateVoice();
+  hint('');
+}
+speaker.onEnd=() => {
+  const session = sessionSequence;
+  const action = actionSequence;
+  setTimeout(() => {
+    if(session===sessionSequence && action===actionSequence && voiceState==='idle') continueListening();
+  }, 320);
+};
+
+async function transcribe(blob){
+  if(!voiceSession || actionPending) return;
+  const controller = new AbortController();
+  sttController=controller;
+  voiceState='processing';
+  updateVoice();
+  hint('');
+  try{
+    const response = await fetch('/api/stt?lang='+lang,{
+      method:'POST',headers:{'Content-Type':'audio/wav'},body:blob,signal:controller.signal
+    });
+    const result = await response.json();
+    if(controller.signal.aborted) return;
+    if(!response.ok) throw new Error(result.error || 'Speech recognition unavailable');
+    if(result.text?.trim()){
+      sttController=null;
+      lastHeard=result.text.trim().slice(0,150);
+      await handle(lastHeard);
+    }else{
+      continueListening();
+      hint('I didn’t catch that. You can try again.');
+    }
+  }catch(error){
+    if(!controller.signal.aborted){
+      continueListening();
+      hint('Speech recognition is unavailable. Try speaking again, typing, or choosing a contact.');
+    }
+  }finally{
+    if(sttController===controller) sttController=null;
+  }
+}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function applyState(state){screen=state.screen;stage=state.stage;accounts=state.accounts;txns=state.transactions;candidate=state.candidate;confirmed=state.confirmed;revealed=state.revealed;authPurpose=state.authPurpose;message=state.message;draft={...state.draft,bank:accounts.find(a=>a.id===state.draft.bank)||null};paid=state.paid?{...state.paid,bank:accounts.find(a=>a.id===state.paid.bank)||null}:null}
+async function dispatch(action,payload={}){
+  const sequence = ++actionSequence;
+  actionPending=true;
+  const wasVoice = voiceSession && screen==='conversation';
+  pauseTurn();
+  stopCamera();
+  try{
+    const response = await fetch('/api/action',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...payload})
+    });
+    const state = await response.json();
+    if(sequence!==actionSequence) return;
+    if(!response.ok) throw new Error(state.error || 'Action failed');
+    applyState(state);
+    actionPending=false;
+    if(screen!=='conversation' || stage==='ended') endVoice();
+    render();
+    updateVoice();
+    if(micProblem && screen==='conversation') hint(micProblem);
+    if(voiceSession && voiceEnabled) speaker.speak(currentQuestion(),lang);
+    else if(voiceSession) continueListening();
+    else if(wasVoice && voiceEnabled && (message || stage==='ended')) speaker.speak(tr(message || prompts.ended),lang);
+  }catch(error){
+    if(sequence!==actionSequence) return;
+    actionPending=false;
+    continueListening();
+    hint('Could not update the demo: '+error.message);
+  }
+}
+
+async function startVoice(fromHome=false){
+  if(voiceSession) return;
+  const sequence = ++sessionSequence;
+  voiceSession=true;
+  micProblem='';
+  voiceState='connecting';
+  updateVoice();
+  const micReady = micCapture.open().then(() => true, error => {
+    if(sequence===sessionSequence) microphoneError(error);
+    return false;
+  });
+  if(fromHome){
+    lastHeard='';
+    await dispatch('voice');
+  }
+  if(await micReady && sequence===sessionSequence && voiceState!=='speaking') continueListening();
+}
+
+function setLanguage(value){
+  if(!['as','hi','en'].includes(value)) return;
+  lang=value;
+  try{localStorage.setItem('munshi_language',value)}catch{}
+  pauseTurn();
+  if(screen==='conversation'){
+    render();
+    if(voiceSession && voiceEnabled) speaker.speak(currentQuestion(),lang);
+    else continueListening();
+  }
+}
+function handle(text){return dispatch('utterance',{text})}
+async function camera(){if(!navigator.mediaDevices?.getUserMedia){document.getElementById('scanstatus').textContent='Camera unavailable. Use the sample QR.';return}try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if(screen!=='scanner'){s.getTracks().forEach(t=>t.stop());return}stopCamera();stream=s;const v=document.getElementById('camera');v.srcObject=stream;v.hidden=false;document.getElementById('scanstatus').textContent='Camera preview active. Use sample QR to continue the demo.'}catch{if(screen==='scanner')document.getElementById('scanstatus').textContent='Camera permission denied or unavailable. Use the sample QR.'}}
+app.addEventListener('click',e=>{const button=e.target.closest('[data-action]');if(!button)return;const a=button.dataset.action;if(a.startsWith('say:')){handle(a.slice(4));return}if(a.startsWith('bank:')){handle(a.slice(5));return}if(a.startsWith('contact:')){dispatch('contact',{index:Number(a.slice(8))});return}if(a.startsWith('chooseContact:')){dispatch('chooseContact',{index:Number(a.slice(14))});return}if(a.startsWith('change:')){handle('change '+a.slice(7));return}if(a.startsWith('lang:')){setLanguage(a.slice(5));startVoice(true);return}switch(a){case'voice':startVoice(true);break;case'payManual':dispatch('payManual');break;case'mic':if(voiceSession){endVoice();hint('Microphone stopped.')}else startVoice();break;case'repeat':pauseTurn();speaker.speak(currentQuestion(),lang);break;case'correct':handle('change details');break;case'camera':camera();break;case'toggleVoice':voiceEnabled=!voiceEnabled;endVoice();render();break;case'money':dispatch('transactions');break;case'profile':screen='profile';render();break;case'changeLanguage':screen='language';render();break;case'end':case'cancelPay':dispatch('cancelPay');break;case'home':case'pay':case'verify':case'verifyBalance':case'balances':case'transactions':case'scanner':case'demoQR':case'reset':case'unsupported':dispatch(a);break}});
+window.addEventListener('pagehide',()=>{endVoice();stopCamera()});document.addEventListener('visibilitychange',()=>{if(document.hidden){endVoice();stopCamera()}});
+fetch('/api/state').then(r=>r.json()).then(state=>{applyState(state);render()}).catch(()=>{render();hint('Server unavailable. Start the local development server.')});
+
+</script></body></html>

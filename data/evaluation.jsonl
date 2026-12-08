@@ -1,0 +1,34 @@
+{"lang":"en","text":"Check my balance","intent":"balance"}
+{"lang":"en","text":"What's my account balance?","intent":"balance"}
+{"lang":"en","text":"Show transaction history","intent":"history"}
+{"lang":"en","text":"Let me scan a QR code","intent":"scan"}
+{"lang":"en","text":"Send 500 rupees to Ananya","intent":"send","amount":500,"recipient":"Ananya Das"}
+{"lang":"en","text":"Pay Priya two hundred from HDFC","intent":"send","amount":200,"recipient":"Priya","bank":"hdfc"}
+{"lang":"en","text":"Transfer ₹800 to Rahul using Axis","intent":"send","amount":800,"recipient":"Rahul","bank":"axis"}
+{"lang":"en","text":"Change the bank account","intent":"change","field":"bank"}
+{"lang":"en","text":"Cancel this payment","intent":"cancel"}
+{"lang":"en","text":"Say it again","intent":"repeat"}
+{"lang":"en","text":"Send 500 or 800 rupees","intent":"send","amount":null}
+{"lang":"en","text":"Send money to Ananya and Priya","intent":"send","recipient":null}
+{"lang":"hi","text":"बैलेंस देखना है","intent":"balance"}
+{"lang":"hi","text":"मेरा बैंक बैलेंस कितना है","intent":"balance"}
+{"lang":"hi","text":"लेनदेन की सूची खोलो","intent":"history"}
+{"lang":"hi","text":"क्यूआर स्कैनर खोलो","intent":"scan"}
+{"lang":"hi","text":"अनन्या को पाँच सौ रुपये भेजना है","intent":"send","amount":500,"recipient":"Ananya Das"}
+{"lang":"hi","text":"राहुल को ₹८०० भेजो","intent":"send","amount":800,"recipient":"Rahul"}
+{"lang":"hi","text":"एक्सिस बैंक से भेजना है","intent":"send","bank":"axis"}
+{"lang":"hi","text":"रकम बदल दीजिए","intent":"change","field":"amount"}
+{"lang":"hi","text":"इसे रद्द करो","intent":"cancel"}
+{"lang":"hi","text":"फिर बताइए","intent":"repeat"}
+{"lang":"hi","text":"हाँ","intent":"yes"}
+{"lang":"as","text":"বেলেঞ্চ চাব লাগে","intent":"balance"}
+{"lang":"as","text":"মোৰ কিমান টকা আছে","intent":"balance"}
+{"lang":"as","text":"লেনদেনৰ তালিকা খোলক","intent":"history"}
+{"lang":"as","text":"স্কেনাৰটো খোলক","intent":"scan"}
+{"lang":"as","text":"অনন্যাক পাঁচশ টকা পঠিয়াব বিচাৰোঁ","intent":"send","amount":500,"recipient":"Ananya Das"}
+{"lang":"as","text":"ৰাহুললৈ ৮০০ টকা পঠিয়াওক","intent":"send","amount":800,"recipient":"Rahul"}
+{"lang":"as","text":"এইচ ডি এফ চি বেংকৰ পৰা পঠিয়াওক","intent":"send","bank":"hdfc"}
+{"lang":"as","text":"টকাৰ পৰিমাণ সলনি কৰক","intent":"change","field":"amount"}
+{"lang":"as","text":"বাদ দিয়ক","intent":"cancel"}
+{"lang":"as","text":"আকৌ কওক","intent":"repeat"}
+{"lang":"as","text":"ঠিক আছে","intent":"yes"}
