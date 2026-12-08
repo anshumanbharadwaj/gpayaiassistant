@@ -44,10 +44,16 @@ test('sarvamTTS calls Bulbul and falls back from as-IN to bn-IN on 400', async (
   assert.equal(res.contentType, 'audio/wav');
 });
 
-test('sarvamSTT sends multipart WAV to Saaras v4 and parses transcript', async () => {
+test('sarvamSTT sends multipart WAV to Saaras v4 with keyterms and parses transcript', async () => {
   let seen = null;
   const fetchImpl = async (url, init) => {
-    seen = {url, key: init.headers['api-subscription-key'], model: init.body.get('model'), lang: init.body.get('language_code')};
+    seen = {
+      url,
+      key: init.headers['api-subscription-key'],
+      model: init.body.get('model'),
+      lang: init.body.get('language_code'),
+      keyterms: JSON.parse(init.body.get('keyterms'))
+    };
     return new Response(JSON.stringify({transcript: '  Rahul ko 500 bhejo  '}), {
       status: 200,
       headers: {'Content-Type': 'application/json'}
@@ -57,6 +63,7 @@ test('sarvamSTT sends multipart WAV to Saaras v4 and parses transcript', async (
   assert.equal(seen.key, 'sk_test');
   assert.equal(seen.model, 'saaras:v4');
   assert.equal(seen.lang, 'hi-IN');
+  assert.ok(seen.keyterms.includes('Ananya Das') && seen.keyterms.includes('HDFC Bank'));
   assert.equal(res.text, 'Rahul ko 500 bhejo');
 });
 

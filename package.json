@@ -10,7 +10,8 @@
     "dev": "NODE_ENV=development node --env-file-if-exists=.env server.mjs",
     "test": "node --test tests/*.test.mjs",
     "evaluate": "node tests/evaluate.mjs",
-    "build": "esbuild ui/voice-orb.mjs --bundle --minify --format=esm --outfile=public/assets/voice-orb.js",
+    "build": "esbuild ui/voice-orb.mjs --bundle --minify --format=esm --outfile=public/assets/voice-orb.js && npm run build:vad",
+    "build:vad": "node scripts/copy-vad-assets.mjs && esbuild ui/vad.mjs --bundle --minify --format=esm --outfile=public/assets/vad/vad.js",
     "predev": "esbuild ui/agentation.mjs --bundle --minify --format=esm --outfile=.cache/agentation.js"
   },
   "dependencies": {
@@ -19,7 +20,9 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@ricky0123/vad-web": "^0.0.31",
     "agentation": "^3.1.2",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "onnxruntime-web": "^1.31.1"
   }
 }

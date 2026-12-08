@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ConversationMic} from '../public/lib/microphone.mjs';
+import {ConversationMic, encodeWav16k, resampleTo16k} from '../public/lib/microphone.mjs';
 
 test('continuous microphone waits through silence and captures two separate quiet utterances', async () => {
   const recordings = [];
@@ -35,4 +35,32 @@ test('continuous microphone waits through silence and captures two separate quie
   assert.equal(new DataView(bytes).getUint32(24, true), rate);
   mic.close();
   assert.equal(mic.listening, false);
+});
+
+test('mobile 48 kHz capture is resampled to 16 kHz WAV and supports manual flush', async () => {
+  const recordings = [];
+  let speechStarted = 0;
+  const mic = new ConversationMic(blob => recordings.push(blob));
+  mic.stream = {getTracks: () => []};
+  mic.onSpeechStart = () => speechStarted++;
+
+  const rate = 48000;
+  const frame = new Float32Array(4800);
+  for (let i = 0; i < frame.length; i++) frame[i] = 0.02 * Math.sin((2 * Math.PI * 300 * i) / rate);
+
+  mic.listen();
+  mic.accept(frame, rate);
+  mic.accept(frame, rate);
+  assert.equal(speechStarted, 1);
+  assert.equal(mic.flush(), true);
+  assert.equal(recordings.length, 1);
+
+  const bytes = await recordings[0].arrayBuffer();
+  const view = new DataView(bytes);
+  assert.equal(view.getUint32(24, true), 16000);
+  const resampled = resampleTo16k(frame, 48000);
+  assert.equal(resampled.length, 1600);
+
+  const quietWav = encodeWav16k([frame], 48000);
+  assert.ok(quietWav.size < frame.length * 2);
 });

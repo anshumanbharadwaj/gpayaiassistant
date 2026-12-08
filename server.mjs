@@ -21,14 +21,19 @@ if(host!=='127.0.0.1'&&!password){console.error('Set DEMO_PASSWORD before bindin
 const annotationsEnabled=process.env.NODE_ENV==='development'&&host==='127.0.0.1';
 const sessions=new Map(),speech=new LocalSpeech(),rates=new Map();
 const staticFiles=new Map([
-  ['/', ['public/index.html','text/html; charset=utf-8']],
-  ['/public/lib/microphone.mjs',['public/lib/microphone.mjs','text/javascript; charset=utf-8']],
-  ['/public/lib/speech.mjs',['public/lib/speech.mjs','text/javascript; charset=utf-8']],
-  ['/public/assets/voice.css',['public/assets/voice.css','text/css; charset=utf-8']],
-  ['/public/assets/voice-orb.js',['public/assets/voice-orb.js','text/javascript; charset=utf-8']],
-  ['/public/lib/pcm-processor.js',['public/lib/pcm-processor.js','text/javascript; charset=utf-8']]
+  ['/', ['public/index.html','text/html; charset=utf-8','no-store']],
+  ['/public/lib/microphone.mjs',['public/lib/microphone.mjs','text/javascript; charset=utf-8','no-store']],
+  ['/public/lib/speech.mjs',['public/lib/speech.mjs','text/javascript; charset=utf-8','no-store']],
+  ['/public/assets/voice.css',['public/assets/voice.css','text/css; charset=utf-8','no-store']],
+  ['/public/assets/voice-orb.js',['public/assets/voice-orb.js','text/javascript; charset=utf-8','no-store']],
+  ['/public/lib/pcm-processor.js',['public/lib/pcm-processor.js','text/javascript; charset=utf-8','no-store']],
+  ['/public/assets/vad/vad.js',['public/assets/vad/vad.js','text/javascript; charset=utf-8','public, max-age=86400']],
+  ['/public/assets/vad/vad.worklet.bundle.min.js',['public/assets/vad/vad.worklet.bundle.min.js','text/javascript; charset=utf-8','public, max-age=86400']],
+  ['/public/assets/vad/ort-wasm-simd-threaded.mjs',['public/assets/vad/ort-wasm-simd-threaded.mjs','text/javascript; charset=utf-8','public, max-age=86400']],
+  ['/public/assets/vad/ort-wasm-simd-threaded.wasm',['public/assets/vad/ort-wasm-simd-threaded.wasm','application/wasm','public, max-age=86400']],
+  ['/public/assets/vad/silero_vad_v5.onnx',['public/assets/vad/silero_vad_v5.onnx','application/octet-stream','public, max-age=86400']]
 ]);
-if(annotationsEnabled)staticFiles.set('/dev/agentation.js',['.cache/agentation.js','text/javascript; charset=utf-8']);
+if(annotationsEnabled)staticFiles.set('/dev/agentation.js',['.cache/agentation.js','text/javascript; charset=utf-8','no-store']);
 const validLang=new Set(['as','hi','en']);
 function json(res,status,value){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value))}
 function authenticate(req){
@@ -62,16 +67,16 @@ const server=http.createServer(async(req,res)=>{
   try{
     res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
     res.setHeader('Permissions-Policy','microphone=(self), camera=(self)');
-    res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'");
+    res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'");
     const url=new URL(req.url,'http://localhost');
     if(req.method==='GET'&&url.pathname==='/healthz'){json(res,200,{ok:true});return}
     if(!authenticate(req)){res.writeHead(401,{'WWW-Authenticate':'Basic realm="Munshi research demo"'});res.end('Research access required');return}
     if(req.method==='GET'&&staticFiles.has(url.pathname)){
-      const [name,type]=staticFiles.get(url.pathname);let data=await readFile(path.join(root,name));
+      const [name,type,cacheControl]=staticFiles.get(url.pathname);let data=await readFile(path.join(root,name));
       if(annotationsEnabled&&url.pathname==='/'){
         data=data.toString('utf8').replace('</body>','<script type="module" src="/dev/agentation.js"></script></body>');
       }
-      res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});res.end(data);return;
+      res.writeHead(200,{'Content-Type':type,'Cache-Control':cacheControl||'no-store'});res.end(data);return;
     }
     if(req.method==='GET'&&url.pathname==='/api/status'){
       json(res,200,{ttsProvider,sttProvider,llmProvider,localWorkerInstalled:await stat(path.join(root,'.venv/bin/python')).then(()=>true).catch(()=>false),sarvamConfigured:!!sarvamKey,elevenLabsConfigured:!!key,

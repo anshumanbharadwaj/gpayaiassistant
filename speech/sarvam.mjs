@@ -134,6 +134,13 @@ export async function sarvamTTS(text, lang, key, options = {}) {
   };
 }
 
+const STT_KEYTERMS = [
+  'Ananya Das', 'Ananya', 'Nandana', 'Jacob', 'Tejas', 'Ajeet', 'Rahul', 'Priya',
+  'HDFC Bank', 'Axis Bank', 'balance', 'QR code', 'contacts', 'transactions',
+  'অনন্যা', 'ৰাহুল', 'প্ৰিয়া', 'নন্দনা', 'অজিত', 'তেজস', 'জেকব', 'এইচডিএফচি', 'এক্সিছ', 'বেলেঞ্চ',
+  'अनन्या', 'राहुल', 'प्रिया', 'नंदना', 'अजीत', 'तेजस', 'जैकब', 'एचडीएफसी', 'एक्सिस', 'बैलेंस'
+];
+
 export async function sarvamSTT(audio, lang, key, options = {}) {
   if (!key) throw new Error('Sarvam API key is not configured');
   const fetchImpl = options.fetchImpl || fetch;
@@ -146,6 +153,9 @@ export async function sarvamSTT(audio, lang, key, options = {}) {
   form.append('model', model);
   form.append('language_code', languageCode);
   form.append('mode', 'transcribe');
+  if (model === 'saaras:v4') {
+    form.append('keyterms', JSON.stringify(STT_KEYTERMS));
+  }
 
   const response = await fetchImpl(`${API_BASE}/speech-to-text`, {
     method: 'POST',

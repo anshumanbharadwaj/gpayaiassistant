@@ -12,10 +12,10 @@ __pycache__
 tests
 data
 samples
-ui
 *.md
 docker-compose.yml
 render.yaml
 fly.toml
 cloudbuild.yaml
 setup-local.sh
+public/assets/vad

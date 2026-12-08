@@ -1,11 +1,23 @@
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY ui ./ui
+COPY scripts ./scripts
+RUN npm run build:vad
+
 FROM node:22-alpine
 
 WORKDIR /app
 
-# server.mjs uses Node 22 built-ins only; public/assets/voice-orb.js is prebuilt
+# server.mjs uses Node 22 built-ins only; browser bundles and Silero VAD assets come from builder
 COPY package.json server.mjs ./
 COPY core ./core
 COPY public ./public
+COPY --from=builder /app/public/assets/vad ./public/assets/vad
 COPY speech/sarvam.mjs speech/elevenlabs.mjs speech/local.mjs ./speech/
 
 RUN chown -R node:node /app
