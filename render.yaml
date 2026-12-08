@@ -13,13 +13,9 @@ services:
         value: 0.0.0.0
       - key: PORT
         value: "10000"
-      - key: MUNSHI_TTS_PROVIDER
-        value: sarvam
-      - key: MUNSHI_STT_PROVIDER
-        value: sarvam
-      - key: MUNSHI_LLM_PROVIDER
-        value: sarvam
       - key: SARVAM_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
         sync: false
       - key: DEMO_PASSWORD
         sync: false

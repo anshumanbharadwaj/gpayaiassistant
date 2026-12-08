@@ -13,9 +13,10 @@ const host=process.env.HOST||'127.0.0.1',port=Number(process.env.PORT||3000);
 const password=process.env.DEMO_PASSWORD||'';
 const key=process.env.ELEVENLABS_API_KEY||'';
 const sarvamKey=process.env.SARVAM_API_KEY||'';
-const defaultSpeech=sarvamKey?'sarvam':'local';
-const ttsProvider=process.env.MUNSHI_TTS_PROVIDER||defaultSpeech;
-const sttProvider=process.env.MUNSHI_STT_PROVIDER||defaultSpeech;
+const defaultTts=sarvamKey?'sarvam':key?'elevenlabs':'local';
+const defaultStt=key?'elevenlabs':sarvamKey?'sarvam':'local';
+const ttsProvider=process.env.MUNSHI_TTS_PROVIDER||defaultTts;
+const sttProvider=process.env.MUNSHI_STT_PROVIDER||defaultStt;
 const llmProvider=process.env.MUNSHI_LLM_PROVIDER||(sarvamKey?'sarvam':'deterministic');
 if(host!=='127.0.0.1'&&!password){console.error('Set DEMO_PASSWORD before binding publicly.');process.exit(1)}
 const annotationsEnabled=process.env.NODE_ENV==='development'&&host==='127.0.0.1';

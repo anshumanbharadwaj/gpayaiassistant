@@ -24,10 +24,7 @@ RUN chown -R node:node /app
 
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
-    PORT=8080 \
-    MUNSHI_TTS_PROVIDER=sarvam \
-    MUNSHI_STT_PROVIDER=sarvam \
-    MUNSHI_LLM_PROVIDER=sarvam
+    PORT=8080
 
 # Run as uid 1000 (compatible with Cloud Run, Render, Fly.io, and Hugging Face Spaces)
 USER node
