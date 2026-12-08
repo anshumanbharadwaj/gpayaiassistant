@@ -112,7 +112,7 @@ function conversation(){
     <h3>Live Transcript</h3>
     <div class="transcript-list">${transcriptLog.length?transcriptLog.map(m=>`<div class="bubble ${m.role}">${safe(m.text)}</div>`).join(''):'<span class="muted">Start speaking to see the live transcript here.</span>'}</div>
   </div>` : '';
-  return `<div class="header voice-header"><span class="voice-brand">${mic()}<span>Munshi</span></span>${ended?'':`<div class="voice-header-actions">${languageMenu()}<button class="voice-icon-btn ${showTranscript?'active':''}" data-action="toggleTranscript" aria-label="Toggle transcript" title="Live transcript">💬</button><button class="voice-icon-btn ${showVoiceSettings?'active':''}" data-action="toggleVoiceSettings" aria-label="Voice settings" title="Voice settings">⚙</button></div>`}</div>
+  return `<div class="header voice-header"><span class="voice-brand">${mic()}<span>Voice Assistant</span></span>${ended?'':`<div class="voice-header-actions">${languageMenu()}<button class="voice-icon-btn ${showTranscript?'active':''}" data-action="toggleTranscript" aria-label="Toggle transcript" title="Live transcript">💬</button><button class="voice-icon-btn ${showVoiceSettings?'active':''}" data-action="toggleVoiceSettings" aria-label="Voice settings" title="Voice settings">⚙</button></div>`}</div>
     <div class="screen voice-screen"><section class="call voice-call">
       ${ended?'':`<button class="voice-art-btn" data-action="orbTap" aria-label="Tap to interrupt or send"><div class="voice-art" id="voiceArt" data-phase="${voiceState}" aria-hidden="true">
         <div id="voiceBars"></div>

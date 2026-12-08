@@ -98,7 +98,7 @@ const server=http.createServer(async(req,res)=>{
     res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'");
     const url=new URL(req.url,'http://localhost');
     if(req.method==='GET'&&url.pathname==='/healthz'){json(res,200,{ok:true});return}
-    if(!authenticate(req)){res.writeHead(401,{'WWW-Authenticate':'Basic realm="Munshi research demo"'});res.end('Research access required');return}
+    if(!authenticate(req)){res.writeHead(401,{'WWW-Authenticate':'Basic realm="Voice Assistant Demo"'});res.end('Research access required');return}
     if(req.method==='GET'&&staticFiles.has(url.pathname)){
       const [name,type,cacheControl]=staticFiles.get(url.pathname);let data=await readFile(path.join(root,name));
       if(annotationsEnabled&&url.pathname==='/'){
@@ -155,5 +155,5 @@ const server=http.createServer(async(req,res)=>{
     json(res,200,{text:result.text,model:result.model||'scribe_v2',elapsedMs:result.elapsedMs||null,peakMemoryMB:result.peakMemoryMB||null});
   }catch(error){json(res,error.status|| (error instanceof SyntaxError?400:503),{error:error.status?error.message:'Speech or server operation failed',detail:process.env.NODE_ENV==='development'?error.message:undefined})}
 });
-server.listen(port,host,()=>console.log(`Munshi research demo at http://${host}:${port}; tts=${ttsProvider}; stt=${sttProvider}; llm=${llmProvider}; simulated banking`));
+server.listen(port,host,()=>console.log(`Voice Assistant demo at http://${host}:${port}; tts=${ttsProvider}; stt=${sttProvider}; llm=${llmProvider}; simulated banking`));
 process.on('SIGTERM',()=>{speech.close();server.close(()=>process.exit(0));server.closeIdleConnections?.()});

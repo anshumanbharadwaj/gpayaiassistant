@@ -43,7 +43,7 @@ export function buildNluMessages(text, state, lang) {
   const langName = {as: 'Assamese', hi: 'Hindi', en: 'English'}[lang] || 'English';
   const contactNames = CONTACTS.map(c => c.name).join(', ');
   const systemPrompt = [
-    'You are the NLU parser for Munshi, a simulated voice-first banking research demo.',
+    'You are the NLU parser for a simulated voice-first banking research demo.',
     'You NEVER execute payments or reveal balances. You only classify the user utterance into strict JSON.',
     'Allowed intents: send, balance, history, scan, contacts, yes, no, change, cancel, repeat, unknown.',
     'Allowed change fields: amount, recipient, bank, or null.',
