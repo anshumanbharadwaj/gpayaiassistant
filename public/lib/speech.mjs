@@ -62,18 +62,30 @@ export class SpeechOutput {
     this.onState('idle');
   }
 
-  async speak(text, lang) {
+  async speak(text, lang, options = {}) {
     this.stop();
     const token = this.token;
+    const speed = Number(options.speed || 1.0);
+    const provider = options.provider || '';
+    const voice = options.voice || '';
     this.onState('speaking');
     this.onHint('');
+
+    if (provider === 'browser') {
+      this.browserFallback(text, lang, '', speed);
+      return;
+    }
+
     const ctl = new AbortController();
     this.abort = ctl;
     try {
+      const payload = {lang, text, speed};
+      if (provider) payload.provider = provider;
+      if (voice) payload.voice = voice;
       const result = await fetch('/api/tts', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({lang, text}),
+        body: JSON.stringify(payload),
         signal: ctl.signal
       });
       if (!result.ok) throw new Error((await result.json().catch(() => ({}))).error || 'Speech unavailable');
@@ -83,6 +95,7 @@ export class SpeechOutput {
       if (!audio) throw new Error('Audio playback unavailable');
       this.url = URL.createObjectURL(blob);
       audio.muted = false;
+      audio.playbackRate = Number.isFinite(speed) ? Math.max(0.75, Math.min(1.5, speed)) : 1.0;
       audio.src = this.url;
       audio.onended = () => {
         if (token === this.token) {
@@ -100,15 +113,18 @@ export class SpeechOutput {
       await audio.play();
     } catch (error) {
       if (token !== this.token || error.name === 'AbortError') return;
-      this.browserFallback(text, lang, error.message);
+      this.browserFallback(text, lang, error.message, speed);
     }
   }
 
-  browserFallback(text, lang, reason) {
+  browserFallback(text, lang, reason, speed = 1.0) {
     const synth = window.speechSynthesis;
-    const voice = synth?.getVoices().find(v => v.lang.toLowerCase() === locale[lang].toLowerCase());
+    const voices = synth?.getVoices() || [];
+    const exact = voices.find(v => v.lang.toLowerCase() === locale[lang].toLowerCase());
+    const prefix = voices.find(v => v.lang.toLowerCase().startsWith(lang));
+    const voice = exact || prefix;
     if (!voice) {
-      this.onHint(`Speech unavailable for this language. ${reason}`);
+      this.onHint(reason ? `Speech unavailable for this language. ${reason}` : 'No installed browser voice for this language.');
       this.onState('idle');
       this.onEnd?.();
       return;
@@ -116,7 +132,7 @@ export class SpeechOutput {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.voice = voice;
     utterance.lang = locale[lang];
-    utterance.rate = 0.88;
+    utterance.rate = Math.max(0.7, Math.min(1.4, 0.92 * speed));
     const token = this.token;
     utterance.onend = () => {
       if (token === this.token) {
@@ -132,6 +148,6 @@ export class SpeechOutput {
       }
     };
     synth.speak(utterance);
-    this.onHint(`Using browser ${locale[lang]} voice.`);
+    if (reason) this.onHint(`Using browser ${locale[lang]} voice.`);
   }
 }

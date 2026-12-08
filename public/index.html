@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Google Pay — Voice Assistance | Research Prototype</title><style>
 :root{color-scheme:dark;--bg:#141519;--surface:#26292f;--text:#f1f3f4;--muted:#c4c7cf;--blue:#a8c7fa;--primary:#4263ea;--line:#454850;--ink:#102d59}*{box-sizing:border-box}body{margin:0;background:#0b0d12;color:var(--text);font:16px Roboto,Arial,sans-serif;display:flex;justify-content:center;min-height:100dvh}button,input{font:inherit}button{color:inherit;cursor:pointer;border:0;background:none;min-height:44px}button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}button:hover{filter:brightness(1.12)}.phone{position:relative;width:100%;max-width:393px;height:100dvh;min-height:650px;max-height:950px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}.status{display:flex;justify-content:space-between;padding:11px 24px 8px;font-size:14px;flex-shrink:0}.prototype{font-size:10px;text-align:center;letter-spacing:.06em;color:#a4a9b2;background:#202126;padding:4px 6px;flex-shrink:0}.screen{flex:1;min-height:0;overflow:auto;scrollbar-width:none;display:flex;flex-direction:column}.screen::-webkit-scrollbar{display:none}.pad{padding:20px 22px}.home-top{background:#292b2f;padding:8px 16px 12px}.search{display:flex;align-items:center;gap:12px;margin-bottom:14px}.search button{background:#303237;border-radius:24px;flex:1;display:flex;align-items:center;gap:10px;padding:10px 14px;text-align:left;font-size:13px;color:var(--muted)}.avatar{width:52px;height:52px;border-radius:50%;display:inline-grid;place-items:center;background:#5266b9;font-size:24px;font-weight:500;flex-shrink:0;object-fit:cover}.avatar.small{width:32px;height:32px;font-size:14px}.offer{background:#33363a;border-radius:14px;min-height:137px;padding:16px 13px;position:relative;overflow:hidden}.offer strong{font-size:22px;line-height:1.2;display:block;max-width:245px}.offer p{color:var(--blue);font-size:15px;margin:16px 0 0}.flexcard{position:absolute;right:14px;top:12px;width:70px;height:112px;background:#edf0f1;border-radius:8px;color:#40464b;text-align:center;padding:10px 0;font-size:22px;overflow:hidden}.flexcard small{font-size:8px;display:block}.flexcard .shapes{position:absolute;bottom:0;width:100%;height:45px;background:#c6e9ae;display:flex;align-items:center;justify-content:center;gap:3px}.shapes i{height:25px;width:18px;background:#eac57e;border-radius:5px}.shapes i:nth-child(2){background:#8ec78d;align-self:end}.shapes i:nth-child(3){background:#daa3c0}.features{display:grid;grid-template-columns:repeat(4,1fr);padding:13px 9px 8px;gap:4px}.feature{display:flex;flex-direction:column;align-items:center;gap:8px;line-height:1.15;font-size:14px;white-space:pre-line;padding:0 0 4px}.tile{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:var(--primary)}.tile svg{width:28px;height:28px}.quick{display:flex;gap:8px;padding:10px 16px}.quick button{border:1px solid var(--line);border-radius:30px;flex:1;display:flex;align-items:center;text-align:left;padding:8px;gap:9px;font-size:13px}.quick .circle{width:36px;height:36px;border-radius:50%;background:#292f3b;display:grid;place-items:center}.quick strong{font-size:14px;display:block;margin-top:3px}.contacts{padding:8px 15px 4px}.contacts h2{font-size:22px;margin:9px 7px 17px;font-weight:500}.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 2px}.contact-grid button{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:13px;padding:0}.scanfloat{margin:12px auto 10px;background:#1759e9;border-radius:14px;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:48px;font-size:15px}.nav{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:#202126;flex-shrink:0;padding:7px 0 10px;min-height:74px}.nav button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;min-height:56px;padding:3px 0;position:relative}.nav .selected .navico{background:#185aab;width:55px;border-radius:17px}.navico{height:30px;display:grid;place-items:center}.nav .voice{margin-top:-15px;color:var(--blue)}.mic-icon{width:48px;height:48px;display:inline-grid;place-items:center;background:#202a3c;border-radius:50%;border:2px solid transparent;background:linear-gradient(#202a3c,#202a3c) padding-box,linear-gradient(110deg,#4285f4,#b4c5ff) border-box;flex-shrink:0}.mic-icon svg{width:26px;height:26px}.nav .mic-icon{box-shadow:0 0 0 5px #283349}.header{display:flex;justify-content:space-between;align-items:center;padding:6px 18px 10px;border-bottom:1px solid #30333a;min-height:57px;font-size:16px;color:var(--muted)}.header button{width:48px;display:grid;place-items:center}.call{padding:20px 22px 0;display:flex;flex-direction:column;flex:1;gap:16px}.state{color:var(--blue);font-size:15px;text-align:center;margin-top:8px}.question{font-size:28px;font-weight:500;text-align:center;line-height:1.2;margin:0 0 7px}.center{text-align:center}.muted{color:var(--muted);font-size:14px;line-height:1.45}.suggestions{display:grid;gap:10px;margin-top:0}.rowbtn,.bankrow{background:var(--surface);border-radius:16px;text-align:left;display:flex;align-items:center;gap:13px;min-height:55px;padding:12px 15px;width:100%;font-size:17px}.rowbtn svg{flex-shrink:0}.draft{background:var(--surface);border-radius:22px;padding:17px 18px 7px;margin:8px 0}.draft label{color:var(--muted);font-size:14px}.draft .amount{font-size:36px;font-weight:500;margin:5px 0 15px}.draft .drow{display:grid;grid-template-columns:50px 1fr;gap:6px;align-items:center;min-height:54px;border-top:1px solid var(--line)}.drow strong{font-size:17px;font-weight:500}.reassure{background:#202b36;color:#b8d2f8;font-size:14px;text-align:center;border-radius:13px;padding:13px;margin:0}.banklogo{display:grid;place-items:center;width:38px;height:38px;border:1px solid #7f8389;border-radius:50%;flex-shrink:0;background:#fff}.banklogo img{width:22px;height:24px;object-fit:contain;image-rendering:auto}.bankrow small{display:block;font-size:13px;color:var(--muted);margin-top:4px}.bankrow strong{font-weight:500}.choices{display:flex;gap:12px}.pill{border-radius:28px;background:#343740;min-height:52px;padding:13px 17px;font-size:16px;font-weight:500;flex:1}.primary{background:var(--blue);color:var(--ink)}.blue{background:var(--primary);color:white}.danger{background:#562b2c;color:#ffb4ab}.call-footer{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:14px 22px 14px;flex-shrink:0;background:var(--bg);border-top:1px solid #202126}.controls{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:14px}.controls .micbutton{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;font-size:13px;color:var(--blue)}.listening .mic-icon{animation:pulse 1.6s infinite}.speaking .mic-icon{box-shadow:0 0 0 5px #354764}@keyframes pulse{50%{box-shadow:0 0 0 9px #4285f433}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}.typed{display:flex;gap:6px;align-items:center}.typed input{flex:1;min-width:0;border:1px solid #535966;border-radius:24px;background:#202126;padding:12px 14px;color:var(--text);font-size:15px}.typed button{font-size:14px;color:var(--blue);padding:0 8px}.voicehint{font-size:12px;color:var(--muted);text-align:center;min-height:14px}.contactverify{display:flex;flex-direction:column;align-items:center;gap:9px;margin:3px 0 7px}.contactverify .avatar{width:68px;height:68px;font-size:30px}.contactverify strong{font-size:21px;font-weight:500}.nativeheader{display:flex;align-items:center;gap:14px;padding:8px 16px 10px}.nativeheader button{width:44px;font-size:26px}.nativeheader h1{font-size:22px;margin:0;font-weight:500}.nativebody{padding:18px 22px;display:flex;flex-direction:column;gap:16px;flex:1}.nativebody h2{font-size:20px;margin:0;font-weight:500}.nativebody p{margin:0}.bottom{margin-top:auto;padding:20px 22px;display:flex;flex-direction:column;gap:12px}.review-top{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 22px 32px}.review-top .large{font-size:38px;margin-top:12px}.sheet{margin-top:auto;background:var(--surface);border-radius:26px 26px 0 0;padding:12px 22px 24px;display:flex;flex-direction:column;gap:14px}.handle{width:45px;height:4px;background:#777a83;border-radius:2px;align-self:center;margin-bottom:6px}.sheet h2{font-size:21px;margin:0;font-weight:500}.sheet .big{font-size:37px;font-weight:500}.separator{height:1px;background:var(--line)}.face{display:grid;place-items:center;margin:25px auto;color:#5275ff}.face svg{width:166px;height:166px}.authbody{flex:1;display:flex;flex-direction:column;text-align:center;padding:32px 22px;gap:14px;justify-content:center}.authbody h1{font-size:23px;margin:0;font-weight:500}.authbody h2{font-size:24px;margin:0;font-weight:500}.success{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center}.check{width:88px;height:88px;border-radius:50%;background:#0d58cf;display:grid;place-items:center;font-size:56px;color:white;margin-bottom:25px}.big{font-size:36px}.account{border:1px solid var(--line);border-radius:17px;padding:16px;display:flex;flex-direction:column;gap:12px}.account .bankrow{background:none;padding:0;min-height:44px}.account .value{display:flex;justify-content:space-between;align-items:center;font-size:20px}.txn{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid #30333a}.txn .avatar{width:38px;height:38px;font-size:18px}.txn .name{flex:1}.txn small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.green{color:#65d88d}.scanner{flex:1;display:flex;flex-direction:column;background:#101318;position:relative;overflow:hidden}.scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.65}.scan-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:22px;padding:22px}.scanbox{height:250px;width:250px;max-width:90%;border:4px solid #86a7fa;border-radius:26px;display:grid;place-items:center;background:#11131855}.scanbox svg{width:110px;height:110px;opacity:.55}.scanfoot{position:relative;z-index:1;background:#f1f3f4;color:#141519;border-radius:24px 24px 0 0;padding:22px;text-align:center}.scanfoot p{font-size:13px;margin:8px 0}.notice{padding:14px;background:#202b36;border-radius:14px;color:#b8d2f8;font-size:14px;line-height:1.4}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0)}@media(min-width:650px){body{align-items:center;padding:18px}.phone{height:min(852px,calc(100dvh - 36px));border:1px solid #343740;border-radius:26px;box-shadow:0 20px 90px #0009}}@media(max-height:740px){.call{gap:10px;padding-top:10px}.question{font-size:24px}.draft{padding:12px 16px 5px;margin:0}.draft .amount{font-size:30px;margin:4px 0 7px}.draft .drow{min-height:42px}.call-footer{padding:9px 16px}.suggestions{gap:6px}.rowbtn,.bankrow{min-height:48px;padding:9px 12px}.offer{min-height:123px}.tile{width:52px;height:52px}.contacts h2{margin-bottom:10px}.contact-grid{gap:10px}.contact-grid .avatar{width:44px;height:44px}.scanfloat{margin:8px auto}}
 
-.langchoice{display:flex;flex-direction:column;gap:14px;margin:24px 20px}.langchoice button{padding:18px;border:1px solid var(--line);background:var(--surface);border-radius:18px;text-align:left;color:var(--text);font-size:20px}.langchoice small{display:block;font-size:13px;color:var(--muted);margin-top:5px}.langmenu{display:flex;justify-content:center;margin:10px 0}.langmenu select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:15px}.voicehint{overflow-wrap:anywhere}.send-now{align-self:center;background:#1e3a5f;color:#d2e3fc;border:1px solid #4285f4;border-radius:20px;padding:6px 16px;min-height:38px;font-size:14px;font-weight:500}.heard-chip{font-size:13px;color:var(--muted);text-align:center;margin:0;padding:4px 12px;background:#202126;border-radius:14px;align-self:center;max-width:100%;overflow-wrap:anywhere}
+.langchoice{display:flex;flex-direction:column;gap:14px;margin:24px 20px}.langchoice button{padding:18px;border:1px solid var(--line);background:var(--surface);border-radius:18px;text-align:left;color:var(--text);font-size:20px}.langchoice small{display:block;font-size:13px;color:var(--muted);margin-top:5px}.langmenu{display:flex;justify-content:center;align-items:center;gap:6px;margin:0}.langmenu select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:6px 10px;font-size:13px;min-height:36px}.voicehint{overflow-wrap:anywhere}.send-now{align-self:center;background:#1e3a5f;color:#d2e3fc;border:1px solid #4285f4;border-radius:20px;padding:6px 16px;min-height:38px;font-size:14px;font-weight:500}.heard-chip{font-size:13px;color:var(--muted);text-align:center;margin:0;padding:4px 12px;background:#202126;border-radius:14px;align-self:center;max-width:100%;overflow-wrap:anywhere}.voice-art-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:0;min-height:auto;background:none;border:0}.voice-header-actions{display:flex;align-items:center;gap:4px}.voice-icon-btn{width:36px!important;min-height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-size:15px;display:inline-grid;place-items:center;padding:0}.voice-icon-btn.active{background:#1e3a5f;border-color:#4285f4;color:var(--blue)}.voice-drawer{background:#1c1f26;border:1px solid #30343d;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:13px}.voice-drawer h3{margin:0;font-size:14px;font-weight:500;color:var(--blue)}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.setting-row select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:13px;max-width:58%}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{min-height:34px;padding:4px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:12px}.seg button.on{background:#1e3a5f;border-color:#4285f4;color:#d2e3fc}.transcript-list{max-height:150px;overflow:auto;display:flex;flex-direction:column;gap:8px}.bubble{padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.35;max-width:90%}.bubble.user{align-self:flex-end;background:#1e3a5f;color:#e8f0fe}.bubble.bot{align-self:flex-start;background:#26292f;color:var(--text)}.ptt-btn{background:linear-gradient(135deg,#2451c7,#4285f4);color:#fff;border-radius:26px;padding:10px 18px;font-size:15px;font-weight:500;min-height:48px;user-select:none;-webkit-user-select:none;touch-action:none}.ptt-btn.holding{box-shadow:0 0 0 6px #4285f444;filter:brightness(1.12)}
 </style><link rel="stylesheet" href="/public/assets/voice.css"></head><body><main class="phone" id="app" aria-label="Google Pay voice assistance research prototype"></main><script type="module">
 'use strict';
 // Vector geometry exported from the supplied Figma file (dark homepage and source GPay layers).
@@ -20,12 +20,33 @@ const contacts=[['Ananya Das','#536d94'],['Nandana','#558b2f'],['Jacob','#8056e9
 import {ConversationMic} from '/public/lib/microphone.mjs';
 import {showVoiceBars,updateVoiceLevel} from '/public/assets/voice-orb.js';
 import {SpeechOutput} from '/public/lib/speech.mjs';
+import {playChime} from '/public/lib/earcons.mjs';
 const app=document.querySelector('#app');
 let screen='home',stage='start',draft={amount:null,recipient:null,bank:null},candidate=null,confirmed=false,paid=null,authPurpose='',revealed=false,message='',voiceState='idle',stream=null,voiceEnabled=true,voiceSession=false;
 let sttController=null;
 let lastHeard='';
+let interimHeard='';
 let lang='en';
-try{const saved=localStorage.getItem('munshi_language');if(['as','hi','en'].includes(saved))lang=saved}catch{}
+let serverStatus={ttsProvider:'',sttProvider:'',llmProvider:'',availableTts:[],availableStt:[],availableLlm:['deterministic']};
+let voicePrefs={mode:'handsfree',speed:1.0,chimes:true,ttsProvider:'',sttProvider:'',llmProvider:'',openaiVoice:'coral'};
+let showVoiceSettings=false;
+let showTranscript=false;
+let transcriptLog=[];
+let browserRec=null;
+let pttHolding=false;
+try{
+  const saved=localStorage.getItem('munshi_language');if(['as','hi','en'].includes(saved))lang=saved;
+  const savedPrefs=JSON.parse(localStorage.getItem('munshi_voice_prefs')||'null');
+  if(savedPrefs&&typeof savedPrefs==='object')voicePrefs={...voicePrefs,...savedPrefs};
+}catch{}
+function savePrefs(){try{localStorage.setItem('munshi_voice_prefs',JSON.stringify(voicePrefs))}catch{}}
+function addTranscript(role,text){
+  const clean=String(text||'').trim();if(!clean)return;
+  const prev=transcriptLog[transcriptLog.length-1];
+  if(prev&&prev.role===role&&prev.text===clean)return;
+  transcriptLog.push({role,text:clean});
+  if(transcriptLog.length>24)transcriptLog.shift();
+}
 
 const currency=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});const bankName=b=>b?`${b.name} ••${b.last}`:'Not selected yet';const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const safe=escapeHtml;const mic=()=>`<span class="mic-icon">${icon('mic','#fff',26)}</span>`;const logo=b=>`<span class="banklogo"><img alt="" src="data:image/png;base64,${logos[b.id]}"></span>`;const avatar=(name,col='#536d94',small=false)=>`<span class="avatar ${small?'small':''}" style="background:${col}">${safe(name[0]||'?')}</span>`;const btn=(action,label,cls='pill')=>`<button class="${cls}" data-action="${action}">${safe(label)}</button>`;const header=(title,back='home')=>`<div class="nativeheader"><button data-action="${back}" aria-label="Back">‹</button><h1>${safe(title)}</h1></div>`;const status=()=>`<div class="status"><span>2:21</span><span>5G&nbsp; 88%</span></div><div class="prototype">RESEARCH PROTOTYPE · NO REAL MONEY</div>`;const faceIcon=`<div class="face"><svg viewBox="0 0 112 112" fill="none" aria-hidden="true"><path d="M13 35V20a7 7 0 0 1 7-7h15M77 13h15a7 7 0 0 1 7 7v15M99 77v15a7 7 0 0 1-7 7H77M35 99H20a7 7 0 0 1-7-7V77" stroke="#5275ff" stroke-width="3" stroke-linecap="round"/><circle cx="56" cy="48" r="19" fill="#263342" stroke="#5275ff" stroke-width="2"/><path d="M26 86c4-15 16-22 30-22s26 7 30 22" fill="#263342" stroke="#5275ff" stroke-width="2"/><path d="M49 48h.1m14 0h.1M50 56q6 5 12 0" stroke="#5275ff" stroke-width="2" stroke-linecap="round"/></svg></div>`;
 function home(){return `<div class="screen"><div class="home-top"><div class="search"><button data-action="payManual">${icon('search')}Pay by name or phone number</button>${avatar('M','#7a6272',true)}</div><div class="offer"><strong>Get up to ₹2,500<br>welcome rewards</strong><p>Apply for Flex →</p><div class="flexcard">Flex<small>by Google Pay</small><div class="shapes"><i></i><i></i><i></i></div></div></div></div><div class="features">${[['qr','Scan any\nQR code','scanner'],['pay','Pay\nanyone','payManual'],['bank','Bank\ntransfer','payManual'],['mobile','Mobile\nrecharge','unsupported']].map(([i,t,a])=>`<button class="feature" data-action="${a}"><span class="tile">${icon(i,'white',28)}</span>${safe(t)}</button>`).join('')}</div><div class="quick"><button data-action="balances"><span class="circle">${icon('bank','#a8c7fa',21)}</span><span>Bank balance<strong>Check</strong></span></button><button data-action="transactions"><span class="circle">${icon('history','#65d88d',21)}</span><span>Transactions<strong>See all</strong></span></button></div><div class="contacts"><h2>Send money</h2><div class="contact-grid">${contacts.map(([n,c],i)=>`<button data-action="contact:${i}">${avatar(n,c)}<span>${safe(n.split(' ')[0])}</span></button>`).join('')}<button data-action="payManual"><span class="avatar" style="background:#25272d;border:1px solid #666a73">${icon('more')}</span>More</button></div></div><button class="scanfloat" data-action="scanner">${icon('qr','white',24)}Scan QR</button>${message?`<div class="notice" style="margin:0 16px 10px">${safe(message)}</div>`:''}</div><nav class="nav" aria-label="Google Pay navigation"><button class="selected" data-action="home"><span class="navico">${icon('home')}</span>Home</button><button data-action="money"><span class="navico">${icon('money')}</span>Money</button><button class="voice" data-action="voice" aria-label="Activate voice help">${mic()}Voice</button><button data-action="unsupported"><span class="navico">${icon('discover')}</span>Discover</button><button data-action="profile">${avatar('M','#7a6272',true)}You</button></nav>`}
@@ -62,23 +83,53 @@ function conversation(){
     content=btn('say:500','₹500 · Demo amount','rowbtn');
   }
   const ended=stage==='ended';
-  return `<div class="header voice-header"><span class="voice-brand">${mic()}<span>Munshi</span></span>${ended?'':languageMenu()}</div>
+  const hasBrowserStt = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const sttChoices = [...new Set([...(serverStatus.availableStt||[]), ...(hasBrowserStt?['browser']:[])])];
+  const ttsChoices = [...new Set([...(serverStatus.availableTts||[]), 'browser'])];
+  const llmChoices = [...new Set([...(serverStatus.availableLlm||['deterministic'])])];
+  const labelFor = p => ({sarvam:'Sarvam AI',elevenlabs:'ElevenLabs Scribe',openai:'ChatGPT / OpenAI',claude:'Claude (Anthropic)',local:'Local Python',browser:'Browser Native',deterministic:'Fast Rules'}[p]||p);
+  const settingsDrawer = showVoiceSettings ? `<div class="voice-drawer" aria-label="Voice settings">
+    <h3>Voice Mode Settings</h3>
+    <div class="setting-row"><span>Input mode</span><div class="seg">
+      <button class="${voicePrefs.mode==='handsfree'?'on':''}" data-action="vmode:handsfree">Hands-free</button>
+      <button class="${voicePrefs.mode==='ptt'?'on':''}" data-action="vmode:ptt">Hold to talk</button>
+    </div></div>
+    <div class="setting-row"><span>Voice speed</span><div class="seg">
+      ${[0.85,1.0,1.15].map(s=>`<button class="${voicePrefs.speed===s?'on':''}" data-action="vspeed:${s}">${s===0.85?'Calm':s===1.0?'Normal':'Fast'}</button>`).join('')}
+    </div></div>
+    <div class="setting-row"><span>Chimes</span><div class="seg">
+      <button class="${voicePrefs.chimes?'on':''}" data-action="vchime:on">On</button>
+      <button class="${!voicePrefs.chimes?'on':''}" data-action="vchime:off">Off</button>
+    </div></div>
+    ${sttChoices.length?`<div class="setting-row"><label for="prefStt">Voice recognition</label><select id="prefStt"><option value="">Auto (${safe(labelFor(serverStatus.sttProvider||'local'))})</option>${sttChoices.map(p=>`<option value="${p}" ${voicePrefs.sttProvider===p?'selected':''}>${safe(labelFor(p))}</option>`).join('')}</select></div>`:''}
+    ${ttsChoices.length?`<div class="setting-row"><label for="prefTts">Assistant voice</label><select id="prefTts"><option value="">Auto (${safe(labelFor(serverStatus.ttsProvider||'local'))})</option>${ttsChoices.map(p=>`<option value="${p}" ${voicePrefs.ttsProvider===p?'selected':''}>${safe(labelFor(p))}</option>`).join('')}</select></div>`:''}
+    ${(voicePrefs.ttsProvider==='openai'||(!voicePrefs.ttsProvider&&serverStatus.ttsProvider==='openai'))?`<div class="setting-row"><label for="prefVoice">ChatGPT voice</label><select id="prefVoice">${['coral','alloy','sage','shimmer','verse'].map(v=>`<option value="${v}" ${voicePrefs.openaiVoice===v?'selected':''}>${v}</option>`).join('')}</select></div>`:''}
+    ${llmChoices.length>1?`<div class="setting-row"><label for="prefLlm">Assistant brain</label><select id="prefLlm"><option value="">Auto (${safe(labelFor(serverStatus.llmProvider||'deterministic'))})</option>${llmChoices.map(p=>`<option value="${p}" ${voicePrefs.llmProvider===p?'selected':''}>${safe(labelFor(p))}</option>`).join('')}</select></div>`:''}
+  </div>` : '';
+  const transcriptDrawer = showTranscript ? `<div class="voice-drawer" aria-label="Conversation transcript">
+    <h3>Live Transcript</h3>
+    <div class="transcript-list">${transcriptLog.length?transcriptLog.map(m=>`<div class="bubble ${m.role}">${safe(m.text)}</div>`).join(''):'<span class="muted">Start speaking to see the live transcript here.</span>'}</div>
+  </div>` : '';
+  return `<div class="header voice-header"><span class="voice-brand">${mic()}<span>Munshi</span></span>${ended?'':`<div class="voice-header-actions">${languageMenu()}<button class="voice-icon-btn ${showTranscript?'active':''}" data-action="toggleTranscript" aria-label="Toggle transcript" title="Live transcript">💬</button><button class="voice-icon-btn ${showVoiceSettings?'active':''}" data-action="toggleVoiceSettings" aria-label="Voice settings" title="Voice settings">⚙</button></div>`}</div>
     <div class="screen voice-screen"><section class="call voice-call">
-      ${ended?'':`<div class="voice-art" id="voiceArt" data-phase="${voiceState}" aria-hidden="true">
+      ${ended?'':`<button class="voice-art-btn" data-action="orbTap" aria-label="Tap to interrupt or send"><div class="voice-art" id="voiceArt" data-phase="${voiceState}" aria-hidden="true">
         <div id="voiceBars"></div>
-      </div><div class="state voice-status" id="vstate" role="status"></div>
+      </div></button><div class="state voice-status" id="vstate" role="status"></div>
       <button class="send-now" id="sendNowBtn" data-action="sendNow" hidden>Done speaking · Send</button>
-      ${lastHeard?`<p class="heard-chip">Heard: “${safe(lastHeard)}”</p>`:''}`}
+      ${interimHeard?`<p class="heard-chip">… ${safe(interimHeard)}</p>`:lastHeard?`<p class="heard-chip">Heard: “${safe(lastHeard)}”</p>`:''}
+      ${settingsDrawer}${transcriptDrawer}`}
       <h1 class="question" aria-live="polite">${safe(currentQuestion())}</h1>
       ${ended?btn('home','Back to home','pill primary'):content}
     </section></div>
     ${ended?'':`<footer class="call-footer voice-footer">
       <div class="controls voice-controls">
         <button data-action="repeat"><span aria-hidden="true">↻</span>Repeat</button>
-        <button class="micbutton" data-action="mic" aria-label="Start microphone">${mic()}<span id="miclabel">Start voice</span></button>
+        ${voicePrefs.mode==='ptt'
+          ? `<button class="ptt-btn ${pttHolding?'holding':''}" id="pttBtn" aria-label="Hold to speak">${pttHolding?'Release to send':'Hold to speak'}</button>`
+          : `<button class="micbutton" data-action="mic" aria-label="Start microphone">${mic()}<span id="miclabel">Start voice</span></button>`}
         <button class="voice-end" data-action="end">${icon('close')}End</button>
       </div>
-      <details class="voice-type"><summary>Type instead</summary>${lastHeard?`<p class="heard-text">Heard: ${safe(lastHeard)}</p>`:''}<form class="typed" id="commandForm"><label class="sr-only" for="command">Type a response</label><input id="command" autocomplete="off" placeholder="Type a response" maxlength="150"><button type="submit">Send</button></form></details>
+      <details class="voice-type"><summary>Type instead</summary><form class="typed" id="commandForm"><label class="sr-only" for="command">Type a response</label><input id="command" autocomplete="off" placeholder="Type a response" maxlength="150"><button type="submit">Send</button></form></details>
       <div class="voicehint" id="voicehint" role="status"></div>
     </footer>`}`;
 }
@@ -89,7 +140,25 @@ function transactions(){return `<div class="screen">${header('Transaction histor
 function scanner(){return `<div class="scanner"><video id="camera" autoplay playsinline muted hidden></video><div class="nativeheader" style="z-index:2"><button data-action="home" aria-label="Close scanner">${icon('close')}</button><h1>Scan QR</h1></div><div class="scan-content"><div class="scanbox">${icon('qr','white',110)}</div><p class="center" id="scanstatus">Position a QR code inside the frame.</p>${btn('camera','Enable camera','pill')}${btn('demoQR','Use sample QR (demo)','pill primary')}</div><div class="scanfoot"><strong>Scan any QR code to pay</strong><p>Google Pay · PhonePe · UPI</p><small>Prototype scanner: preview only, no real QR payment.</small></div></div>`}
 function success(){return `<div class="screen">${header('Payment successful')}<div class="success"><div class="check">✓</div><div class="big">${currency(paid?.amount||0)}</div><div class="muted">Paid to</div><h2 style="margin:0;font-weight:500">${safe(paid?.recipient)}</h2><div class="muted">From ${safe(bankName(paid?.bank))}</div><div class="notice">Simulated payment successful. No real money was sent.</div></div><div class="bottom">${btn('home','Done','pill primary')}${btn('transactions','View transactions','pill')}</div></div>`}
 function profile(){return `<div class="screen">${header('You')}<div class="nativebody"><h2>Research prototype</h2><p class="muted">All accounts, balances and payments are fictional. No real credentials are required.</p>${btn('changeLanguage','Change voice language','rowbtn')}${btn('toggleVoice',voiceEnabled?'Turn spoken responses off':'Turn spoken responses on','rowbtn')}${btn('reset','Reset demo data','rowbtn')}${btn('home','Return to Google Pay','pill primary')}</div></div>`}
-function render(){app.innerHTML=status()+({home,conversation,review,auth,balances:balanceScreen,transactions,scanner,success,profile,language:languageScreen}[screen]||home)();const select=document.getElementById('voiceLanguage');if(select)select.onchange=()=>setLanguage(select.value);const form=document.getElementById('commandForm');updateVoice();if(form)form.addEventListener('submit',e=>{e.preventDefault();const el=document.getElementById('command');const v=el.value.trim();if(v)handle(v)});}
+function render(){
+  app.innerHTML=status()+({home,conversation,review,auth,balances:balanceScreen,transactions,scanner,success,profile,language:languageScreen}[screen]||home)();
+  const select=document.getElementById('voiceLanguage');if(select)select.onchange=()=>setLanguage(select.value);
+  const pStt=document.getElementById('prefStt');if(pStt)pStt.onchange=()=>{voicePrefs.sttProvider=pStt.value;savePrefs();render()};
+  const pTts=document.getElementById('prefTts');if(pTts)pTts.onchange=()=>{voicePrefs.ttsProvider=pTts.value;savePrefs();render()};
+  const pLlm=document.getElementById('prefLlm');if(pLlm)pLlm.onchange=()=>{voicePrefs.llmProvider=pLlm.value;savePrefs();render()};
+  const pVoice=document.getElementById('prefVoice');if(pVoice)pVoice.onchange=()=>{voicePrefs.openaiVoice=pVoice.value;savePrefs()};
+  const ptt=document.getElementById('pttBtn');
+  if(ptt){
+    const startHold=e=>{e.preventDefault();speaker.unlock();startPttHold()};
+    const endHold=e=>{e.preventDefault();endPttHold()};
+    ptt.addEventListener('pointerdown',startHold);
+    ptt.addEventListener('pointerup',endHold);
+    ptt.addEventListener('pointercancel',endHold);
+    ptt.addEventListener('pointerleave',e=>{if(pttHolding)endHold(e)});
+  }
+  const form=document.getElementById('commandForm');updateVoice();
+  if(form)form.addEventListener('submit',e=>{e.preventDefault();const el=document.getElementById('command');const v=el.value.trim();if(v)handle(v)});
+}
 const translations={
 'How can I help you today?':['নমস্কাৰ! কওকচোন, আজি আপুনি কি কৰিব বিচাৰে?','नमस्ते! बताइए, आज मैं आपकी क्या मदद कर सकती हूँ?'],
 'How much would you like to send?':['আপুনি কিমান টকা পঠিয়াব বিচাৰে?','आप कितने रुपये भेजना चाहेंगे?'],
@@ -129,11 +198,13 @@ function updateVoice(){
   const button = document.querySelector('.micbutton');
   const sendNow = document.getElementById('sendNowBtn');
   const labels = {
-    listening:'Listening to you…', hearing:'Hearing you…', speaking:'Assistant speaking',
+    listening:voicePrefs.mode==='ptt'?'Hold button to speak':'Listening to you…',
+    hearing:'Hearing you… (tap orb to send)',
+    speaking:'Assistant speaking · tap orb to interrupt',
     connecting:'Starting voice…', processing:'Understanding your request…'
   };
-  if(status)status.textContent=labels[voiceState] || (voiceSession?'Voice on':'Microphone off');
-  if(label)label.textContent=voiceSession?'Mic on · Stop':'Start voice';
+  if(status)status.textContent=labels[voiceState] || (voiceSession?'Mic muted · tap to resume':'Microphone off');
+  if(label)label.textContent=voiceSession?'Mic on · Mute':'Start voice';
   if(sendNow)sendNow.hidden = voiceState !== 'hearing';
   if(button){
     button.classList.toggle('listening',voiceState==='listening'||voiceState==='hearing');
@@ -172,7 +243,62 @@ function microphoneError(error){
   hint(micProblem);
 }
 
+function stopBrowserRecognition(){
+  if(!browserRec)return;
+  const r=browserRec;browserRec=null;interimHeard='';
+  try{r.onresult=null;r.onerror=null;r.onend=null;r.abort()}catch{}
+}
+function startBrowserRecognition(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return false;
+  stopBrowserRecognition();
+  const rec=new SR();
+  browserRec=rec;
+  rec.lang={as:'as-IN',hi:'hi-IN',en:'en-IN'}[lang]||'en-IN';
+  rec.interimResults=true;
+  rec.continuous=false;
+  rec.maxAlternatives=1;
+  rec.onstart=()=>{if(browserRec===rec){voiceState='listening';updateVoice();playChime('listen',voicePrefs.chimes)}};
+  rec.onresult=event=>{
+    if(browserRec!==rec)return;
+    let interim='',finalText='';
+    for(let i=event.resultIndex;i<event.results.length;i++){
+      const t=event.results[i][0]?.transcript||'';
+      if(event.results[i].isFinal)finalText+=t;else interim+=t;
+    }
+    if(interim.trim()){interimHeard=interim.trim();voiceState='hearing';render()}
+    if(finalText.trim()){
+      stopBrowserRecognition();
+      playChime('sent',voicePrefs.chimes);
+      lastHeard=finalText.trim().slice(0,150);
+      handle(lastHeard);
+    }
+  };
+  rec.onerror=event=>{
+    if(browserRec!==rec)return;
+    stopBrowserRecognition();
+    if(event.error==='no-speech'&&voiceSession&&voicePrefs.mode==='handsfree'&&screen==='conversation'){
+      setTimeout(()=>{if(voiceSession&&!actionPending&&voiceState!=='speaking')startBrowserRecognition()},300);
+      return;
+    }
+    hint('Browser recognition error: '+event.error+'. You can type or switch STT provider in ⚙.');
+    voiceState='idle';updateVoice();
+  };
+  rec.onend=()=>{
+    if(browserRec!==rec)return;
+    browserRec=null;
+    if(voiceSession&&!actionPending&&voicePrefs.mode==='handsfree'&&screen==='conversation'&&voiceState!=='speaking'&&voiceState!=='processing'){
+      setTimeout(()=>{if(voiceSession&&!actionPending&&voiceState!=='speaking')startBrowserRecognition()},300);
+    }
+  };
+  try{rec.start();return true}catch{browserRec=null;return false}
+}
+function speakPrompt(text){
+  addTranscript('bot',text);
+  speaker.speak(text,lang,{speed:voicePrefs.speed,provider:voicePrefs.ttsProvider,voice:voicePrefs.openaiVoice});
+}
 function pauseTurn(){
+  stopBrowserRecognition();
   micCapture.pause();
   sttController?.abort();
   sttController=null;
@@ -182,6 +308,7 @@ function pauseTurn(){
 function endVoice(){
   sessionSequence++;
   voiceSession=false;
+  pttHolding=false;
   pauseTurn();
   micCapture.close();
   updateVoice();
@@ -189,10 +316,55 @@ function endVoice(){
 
 function continueListening(){
   if(!voiceSession || actionPending || screen!=='conversation' || stage==='ended') return;
+  if(voicePrefs.mode==='ptt'){
+    voiceState='listening';updateVoice();return;
+  }
+  if(voicePrefs.sttProvider==='browser'){
+    if(startBrowserRecognition())return;
+  }
   if(!micCapture.listen()) return;
   voiceState='listening';
   updateVoice();
+  playChime('listen',voicePrefs.chimes);
   hint('');
+}
+async function startPttHold(){
+  if(pttHolding||screen!=='conversation'||stage==='ended')return;
+  pttHolding=true;
+  pauseTurn();
+  voiceSession=true;
+  if(voicePrefs.sttProvider==='browser'){
+    render();startBrowserRecognition();return;
+  }
+  await micCapture.open().catch(microphoneError);
+  if(!pttHolding)return;
+  micCapture.listen();
+  voiceState='hearing';
+  playChime('listen',voicePrefs.chimes);
+  render();
+}
+function endPttHold(){
+  if(!pttHolding)return;
+  pttHolding=false;
+  if(voicePrefs.sttProvider==='browser'){
+    try{browserRec?.stop()}catch{}
+    render();return;
+  }
+  const sent=micCapture.flush();
+  if(!sent){micCapture.pause();voiceState='listening'}
+  render();
+}
+function interruptAndListen(){
+  if(screen!=='conversation'||stage==='ended')return;
+  if(voiceState==='hearing'){micCapture.flush();return}
+  if(voiceState==='speaking'){
+    playChime('interrupt',voicePrefs.chimes);
+    speaker.stop();
+    if(!voiceSession){startVoice();return}
+    continueListening();
+    return;
+  }
+  if(!voiceSession){startVoice();return}
 }
 speaker.onEnd=() => {
   const session = sessionSequence;
@@ -210,7 +382,8 @@ async function transcribe(blob){
   updateVoice();
   hint('');
   try{
-    const response = await fetch('/api/stt?lang='+lang,{
+    const sttUrl='/api/stt?lang='+lang+(voicePrefs.sttProvider&&voicePrefs.sttProvider!=='browser'?'&provider='+encodeURIComponent(voicePrefs.sttProvider):'');
+    const response = await fetch(sttUrl,{
       method:'POST',headers:{'Content-Type':'audio/wav'},body:blob,signal:controller.signal
     });
     const result = await response.json();
@@ -218,6 +391,7 @@ async function transcribe(blob){
     if(!response.ok) throw new Error(result.error || 'Speech recognition unavailable');
     if(result.text?.trim()){
       sttController=null;
+      playChime('sent',voicePrefs.chimes);
       lastHeard=result.text.trim().slice(0,150);
       await handle(lastHeard);
     }else{
@@ -226,8 +400,12 @@ async function transcribe(blob){
     }
   }catch(error){
     if(!controller.signal.aborted){
+      if((window.SpeechRecognition||window.webkitSpeechRecognition)&&voicePrefs.sttProvider!=='browser'){
+        hint('Cloud STT unavailable — tap ⚙ to switch to Browser Native speech or try again.');
+      }else{
+        hint('Speech recognition is unavailable. Try speaking again, typing, or choosing a contact.');
+      }
       continueListening();
-      hint('Speech recognition is unavailable. Try speaking again, typing, or choosing a contact.');
     }
   }finally{
     if(sttController===controller) sttController=null;
@@ -254,9 +432,9 @@ async function dispatch(action,payload={}){
     render();
     updateVoice();
     if(micProblem && screen==='conversation') hint(micProblem);
-    if(voiceSession && voiceEnabled) speaker.speak(currentQuestion(),lang);
+    if(voiceSession && voiceEnabled) speakPrompt(currentQuestion());
     else if(voiceSession) continueListening();
-    else if(wasVoice && voiceEnabled && (message || stage==='ended')) speaker.speak(tr(message || prompts.ended),lang);
+    else if(wasVoice && voiceEnabled && (message || stage==='ended')) speakPrompt(tr(message || prompts.ended));
   }catch(error){
     if(sequence!==actionSequence) return;
     actionPending=false;
@@ -290,14 +468,15 @@ function setLanguage(value){
   pauseTurn();
   if(screen==='conversation'){
     render();
-    if(voiceSession && voiceEnabled) speaker.speak(currentQuestion(),lang);
+    if(voiceSession && voiceEnabled) speakPrompt(currentQuestion());
     else continueListening();
   }
 }
-function handle(text){return dispatch('utterance',{text,lang})}
+function handle(text){addTranscript('user',text);return dispatch('utterance',{text,lang,llmProvider:voicePrefs.llmProvider||undefined})}
 async function camera(){if(!navigator.mediaDevices?.getUserMedia){document.getElementById('scanstatus').textContent='Camera unavailable. Use the sample QR.';return}try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if(screen!=='scanner'){s.getTracks().forEach(t=>t.stop());return}stopCamera();stream=s;const v=document.getElementById('camera');v.srcObject=stream;v.hidden=false;document.getElementById('scanstatus').textContent='Camera preview active. Use sample QR to continue the demo.'}catch{if(screen==='scanner')document.getElementById('scanstatus').textContent='Camera permission denied or unavailable. Use the sample QR.'}}
-app.addEventListener('click',e=>{const button=e.target.closest('[data-action]');if(!button)return;const a=button.dataset.action;if(a.startsWith('say:')){handle(a.slice(4));return}if(a.startsWith('bank:')){handle(a.slice(5));return}if(a.startsWith('contact:')){dispatch('contact',{index:Number(a.slice(8))});return}if(a.startsWith('chooseContact:')){dispatch('chooseContact',{index:Number(a.slice(14))});return}if(a.startsWith('change:')){handle('change '+a.slice(7));return}if(a.startsWith('lang:')){speaker.unlock();setLanguage(a.slice(5));startVoice(true);return}switch(a){case'voice':speaker.unlock();startVoice(true);break;case'payManual':dispatch('payManual');break;case'mic':speaker.unlock();if(voiceSession){endVoice();hint('Microphone stopped.')}else startVoice();break;case'sendNow':micCapture.flush();break;case'repeat':speaker.unlock();pauseTurn();speaker.speak(currentQuestion(),lang);break;case'correct':handle('change details');break;case'camera':camera();break;case'toggleVoice':voiceEnabled=!voiceEnabled;endVoice();render();break;case'money':dispatch('transactions');break;case'profile':screen='profile';render();break;case'changeLanguage':screen='language';render();break;case'end':case'cancelPay':dispatch('cancelPay');break;case'home':case'pay':case'verify':case'verifyBalance':case'balances':case'transactions':case'scanner':case'demoQR':case'reset':case'unsupported':dispatch(a);break}});
+app.addEventListener('click',e=>{const button=e.target.closest('[data-action]');if(!button)return;const a=button.dataset.action;if(a.startsWith('say:')){handle(a.slice(4));return}if(a.startsWith('bank:')){handle(a.slice(5));return}if(a.startsWith('contact:')){dispatch('contact',{index:Number(a.slice(8))});return}if(a.startsWith('chooseContact:')){dispatch('chooseContact',{index:Number(a.slice(14))});return}if(a.startsWith('change:')){handle('change '+a.slice(7));return}if(a.startsWith('lang:')){speaker.unlock();setLanguage(a.slice(5));startVoice(true);return}if(a.startsWith('vmode:')){voicePrefs.mode=a.slice(6);savePrefs();pauseTurn();render();if(voiceSession)continueListening();return}if(a.startsWith('vspeed:')){voicePrefs.speed=Number(a.slice(7));savePrefs();render();return}if(a.startsWith('vchime:')){voicePrefs.chimes=a.slice(7)==='on';savePrefs();if(voicePrefs.chimes)playChime('listen',true);render();return}switch(a){case'voice':speaker.unlock();transcriptLog=[];startVoice(true);break;case'payManual':dispatch('payManual');break;case'mic':speaker.unlock();if(voiceSession){endVoice();hint('Microphone muted. Tap Start voice to resume.')}else startVoice();break;case'orbTap':speaker.unlock();interruptAndListen();break;case'toggleVoiceSettings':showVoiceSettings=!showVoiceSettings;if(showVoiceSettings)showTranscript=false;render();break;case'toggleTranscript':showTranscript=!showTranscript;if(showTranscript)showVoiceSettings=false;render();break;case'sendNow':micCapture.flush();break;case'repeat':speaker.unlock();pauseTurn();speakPrompt(currentQuestion());break;case'correct':handle('change details');break;case'camera':camera();break;case'toggleVoice':voiceEnabled=!voiceEnabled;endVoice();render();break;case'money':dispatch('transactions');break;case'profile':screen='profile';render();break;case'changeLanguage':screen='language';render();break;case'end':case'cancelPay':dispatch('cancelPay');break;case'home':case'pay':case'verify':case'verifyBalance':case'balances':case'transactions':case'scanner':case'demoQR':case'reset':case'unsupported':dispatch(a);break}});
 window.addEventListener('pagehide',()=>{endVoice();stopCamera()});document.addEventListener('visibilitychange',()=>{if(document.hidden){endVoice();stopCamera()}});
+fetch('/api/status').then(r=>r.json()).then(s=>{serverStatus=s;if(screen==='conversation')render()}).catch(()=>{});
 fetch('/api/state').then(r=>r.json()).then(state=>{applyState(state);render()}).catch(()=>{render();hint('Server unavailable. Start the local development server.')});
 
 </script></body></html>

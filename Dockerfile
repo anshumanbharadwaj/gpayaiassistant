@@ -18,7 +18,7 @@ COPY package.json server.mjs ./
 COPY core ./core
 COPY public ./public
 COPY --from=builder /app/public/assets/vad ./public/assets/vad
-COPY speech/sarvam.mjs speech/elevenlabs.mjs speech/local.mjs ./speech/
+COPY speech/sarvam.mjs speech/elevenlabs.mjs speech/openai.mjs speech/anthropic.mjs speech/local.mjs ./speech/
 
 RUN chown -R node:node /app
 
