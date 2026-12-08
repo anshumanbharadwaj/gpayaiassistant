@@ -6,13 +6,17 @@ import {fileURLToPath} from 'node:url';
 import {BankingMachine} from './core/banking.mjs';
 import {LocalSpeech} from './speech/local.mjs';
 import {elevenTTS,elevenSTT} from './speech/elevenlabs.mjs';
+import {sarvamTTS,sarvamSTT,sarvamUnderstand} from './speech/sarvam.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const host=process.env.HOST||'127.0.0.1',port=Number(process.env.PORT||3000);
 const password=process.env.DEMO_PASSWORD||'';
 const key=process.env.ELEVENLABS_API_KEY||'';
-const ttsProvider=process.env.MUNSHI_TTS_PROVIDER||'local';
-const sttProvider=process.env.MUNSHI_STT_PROVIDER||'local';
+const sarvamKey=process.env.SARVAM_API_KEY||'';
+const defaultSpeech=sarvamKey?'sarvam':'local';
+const ttsProvider=process.env.MUNSHI_TTS_PROVIDER||defaultSpeech;
+const sttProvider=process.env.MUNSHI_STT_PROVIDER||defaultSpeech;
+const llmProvider=process.env.MUNSHI_LLM_PROVIDER||(sarvamKey?'sarvam':'deterministic');
 if(host!=='127.0.0.1'&&!password){console.error('Set DEMO_PASSWORD before binding publicly.');process.exit(1)}
 const annotationsEnabled=process.env.NODE_ENV==='development'&&host==='127.0.0.1';
 const sessions=new Map(),speech=new LocalSpeech(),rates=new Map();
@@ -70,7 +74,7 @@ const server=http.createServer(async(req,res)=>{
       res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});res.end(data);return;
     }
     if(req.method==='GET'&&url.pathname==='/api/status'){
-      json(res,200,{ttsProvider,sttProvider,localWorkerInstalled:await stat(path.join(root,'.venv/bin/python')).then(()=>true).catch(()=>false),elevenLabsConfigured:!!key,
+      json(res,200,{ttsProvider,sttProvider,llmProvider,localWorkerInstalled:await stat(path.join(root,'.venv/bin/python')).then(()=>true).catch(()=>false),sarvamConfigured:!!sarvamKey,elevenLabsConfigured:!!key,
         languages:['as','hi','en'],simulated:true});return;
     }
     if(req.method==='GET'&&url.pathname==='/api/state'){json(res,200,session(req,res).view());return}
@@ -80,13 +84,20 @@ const server=http.createServer(async(req,res)=>{
     if(url.pathname==='/api/action'){
       const data=JSON.parse((await body(req,4096)).toString());
       if(typeof data.action!=='string'||data.action.length>40||typeof data.text==='string'&&data.text.length>300){json(res,400,{error:'Invalid action'});return}
-      const machine=session(req,res);machine.act(data.action,{text:data.text,index:data.index});json(res,200,machine.view());return;
+      const machine=session(req,res);
+      let parsed=null;
+      if(data.action==='utterance'&&llmProvider==='sarvam'&&sarvamKey&&machine.screen==='conversation'&&machine.stage!=='ended'){
+        const lang=validLang.has(data.lang)?data.lang:'en';
+        parsed=await sarvamUnderstand(data.text,machine.view(),lang,sarvamKey);
+      }
+      machine.act(data.action,{text:data.text,index:data.index,parsed});json(res,200,machine.view());return;
     }
     if(url.pathname==='/api/tts'){
       const data=JSON.parse((await body(req,4096)).toString());
       if(!validLang.has(data.lang)||typeof data.text!=='string'||!data.text.trim()||data.text.length>500){json(res,400,{error:'Invalid speech request'});return}
       let result;
-      if(ttsProvider==='elevenlabs')result=await elevenTTS(data.text,data.lang,key);
+      if(ttsProvider==='sarvam')result=await sarvamTTS(data.text,data.lang,sarvamKey);
+      else if(ttsProvider==='elevenlabs')result=await elevenTTS(data.text,data.lang,key);
       else {const reply=await speech.request('tts',data.lang,{text:data.text});result={audio:Buffer.from(reply.audio,'base64'),contentType:reply.contentType,model:reply.model,elapsedMs:reply.elapsedMs,peakMemoryMB:reply.peakMemoryMB,device:reply.device}}
       res.writeHead(200,{'Content-Type':result.contentType,'Cache-Control':'no-store','X-Speech-Model':result.model,'X-Speech-Latency-Ms':String(result.elapsedMs||0),'X-Speech-Peak-Memory-Mb':String(result.peakMemoryMB||0),'X-Speech-Device':result.device||'cloud'});
       res.end(result.audio);return;
@@ -94,9 +105,9 @@ const server=http.createServer(async(req,res)=>{
     if((req.headers['content-type']||'').split(';')[0]!=='audio/wav'){json(res,415,{error:'Send 16-bit PCM WAV'});return}
     const lang=url.searchParams.get('lang');if(!validLang.has(lang)){json(res,400,{error:'Invalid language'});return}
     const bytes=await body(req,3*1024*1024);if(bytes.length<44||bytes.subarray(0,4).toString()!=='RIFF'){json(res,400,{error:'Invalid WAV recording'});return}
-    const result=sttProvider==='elevenlabs'?await elevenSTT(bytes,lang,key):await speech.request('stt',lang,{audio:bytes.toString('base64')});
+    const result=sttProvider==='sarvam'?await sarvamSTT(bytes,lang,sarvamKey):sttProvider==='elevenlabs'?await elevenSTT(bytes,lang,key):await speech.request('stt',lang,{audio:bytes.toString('base64')});
     json(res,200,{text:result.text,model:result.model||'scribe_v2',elapsedMs:result.elapsedMs||null,peakMemoryMB:result.peakMemoryMB||null});
   }catch(error){json(res,error.status|| (error instanceof SyntaxError?400:503),{error:error.status?error.message:'Speech or server operation failed',detail:process.env.NODE_ENV==='development'?error.message:undefined})}
 });
-server.listen(port,host,()=>console.log(`Munshi research demo at http://${host}:${port}; local-first speech; simulated banking`));
+server.listen(port,host,()=>console.log(`Munshi research demo at http://${host}:${port}; tts=${ttsProvider}; stt=${sttProvider}; llm=${llmProvider}; simulated banking`));
 process.on('SIGTERM',()=>{speech.close();server.close(()=>process.exit(0));server.closeIdleConnections?.()});

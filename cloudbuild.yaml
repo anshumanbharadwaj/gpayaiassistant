@@ -31,13 +31,13 @@ steps:
       - --platform=managed
       - --allow-unauthenticated
       - --port=8080
-      - --cpu=2
-      - --memory=4Gi
-      - --timeout=300
-      - --concurrency=10
+      - --cpu=1
+      - --memory=512Mi
+      - --timeout=120
+      - --concurrency=20
       - --max-instances=1
-      - --set-env-vars=HOST=0.0.0.0,MUNSHI_TTS_PROVIDER=local,MUNSHI_STT_PROVIDER=local,MUNSHI_TTS_DEVICE=cpu
-      - --set-secrets=DEMO_PASSWORD=munshi-demo-password:latest
+      - --set-env-vars=HOST=0.0.0.0,MUNSHI_TTS_PROVIDER=sarvam,MUNSHI_STT_PROVIDER=sarvam,MUNSHI_LLM_PROVIDER=sarvam
+      - --set-secrets=DEMO_PASSWORD=munshi-demo-password:latest,SARVAM_API_KEY=munshi-sarvam-api-key:latest
 
 images:
   - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_IMAGE}:${SHORT_SHA}

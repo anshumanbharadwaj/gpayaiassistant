@@ -40,9 +40,9 @@ export class BankingMachine{
     this.ask('confirmContact',family?'Is this your daughter?':'Is this the person you want to pay?');
   }
   cancel(){this.clearDraft();this.ask('ended');this.lastEvent='cancelled'}
-  utter(raw){
+  utter(raw,parsedOverride=null){
     if(this.screen!=='conversation'||this.stage==='ended')return;
-    const p=understand(raw),s=this.stage;
+    const p=parsedOverride||understand(raw),s=this.stage;
     if(p.intent==='cancel'){this.cancel();return}
     if(p.intent==='repeat'){this.lastEvent='repeat';return}
     if(p.intent==='contacts'){this.ask('recipient');return}
@@ -75,7 +75,7 @@ export class BankingMachine{
         if(p.daughter){this.ask('daughter');return}
         this.nextMissing();return;
       }
-      this.ask('start','I can help you send money, check a balance, scan a QR code or view transactions. Which would you like?');return;
+      this.ask('start',p.reply||'I can help you send money, check a balance, scan a QR code or view transactions. Which would you like?');return;
     }
     if(s==='amount'){
       if(!p.amount){this.ask('amount','Please say or type a valid amount, up to ₹100,000.');return}
@@ -119,7 +119,7 @@ export class BankingMachine{
       case 'home':this.clearDraft();this.navigate('home');return;
       case 'voice':this.clearDraft();this.ask('start');return;
       case 'payManual':this.clearDraft();this.ask('recipient');return;
-      case 'utterance':this.utter(payload.text);return;
+      case 'utterance':this.utter(payload.text,payload.parsed);return;
       case 'contact':{
         const c=CONTACTS[Number(payload.index)];if(!c)return;this.clearDraft();this.selectCandidate(c.name);return;
       }
