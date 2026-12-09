@@ -71,7 +71,7 @@ export function understand(raw,contacts=CONTACTS){
   else if(/\b(balance|how much money|bank bal[aeo]n[sc]e?s?)\b|বেলেঞ্চ|বেলেন্স|বেলে|কিমান\s*[টত]কা\s*আছে|बैलेंस|बैलन्स|बैलेस|कितना\s*पैसा/u.test(text))intent='balance';
   else if(/\b(trans(?:n)?actions?|history|statement)\b|লেন[\s-]*দেন|लेन[\s-]*देन|[पम]िछल[ेा]\s*(?:पेमेंट|देन\s+देन)/u.test(text))intent='history';
   else if(/\b(q[\s.-]*r|scanner|scan)\b|স্কেন|কিউ\s*আৰ|स्क[ैे]?न|क्यू\s*आर/u.test(text))intent='scan';
-  else if(/\b(send|pay|transfer)\b|পঠিয়া\S*|পঠিওৱা|ভेज\S*|भेज\S*|ट्रांसफर|पैसे\s*देने/u.test(text))intent='send';
+  else if(/\b(send|pay|transfer|pothabo|pathabo|potabo|potham|patham|pothao|pothai)\b|পঠা(?:ব|ম|ওক|ই)|পঠিয়া\S*|পঠিয়\S*|পঠিওৱা|(?:টকা|পইচা|toka|poisa)\s*(?:দিব|দিম|dibo|dim)|ভेज\S*|भेज\S*|ट्रांसफर|पैसे\s*देने/u.test(text))intent='send';
   else if(/\bcontacts?\b|কণ্টেক্ট|কন্টেক্ট|যোগাযোগৰ তালিকা|कॉन्टैक्ट|कॉन्टेक्ट|संपर्क/u.test(text))intent='contacts';
   return {text,intent,field,amount:extractAmount(text),contacts:matches.map(c=>c.name),bank:extractBank(text),daughter:/daughter|ছোৱালী|बेटी/u.test(text)};
 }
