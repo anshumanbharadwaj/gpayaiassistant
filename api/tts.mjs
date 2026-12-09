@@ -10,7 +10,7 @@ export async function POST(request) {
   const key=process.env.ELEVENLABS_API_KEY;
   if(!key)return Response.json({error:'ElevenLabs voice is not configured yet'},{status:503});
   try{
-    const upstream=await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voices[lang]}?output_format=mp3_44100_128`,{
+    const upstream=await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voices[lang]}?output_format=mp3_22050_32`,{
       method:'POST',
       headers:{'xi-api-key':key,'Content-Type':'application/json'},
       body:JSON.stringify({text:text.trim(),model_id:'eleven_v3',language_code:lang}),

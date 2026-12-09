@@ -181,7 +181,7 @@ export class ConversationMic {
           startOnLoad: false,
           positiveSpeechThreshold: 0.45,
           negativeSpeechThreshold: 0.30,
-          redemptionMs: 1100,
+          redemptionMs: 700,
           preSpeechPadMs: 450,
           minSpeechMs: 220,
           submitUserSpeechOnPause: false,
@@ -353,8 +353,8 @@ export class ConversationMic {
     this.turnMs += duration;
     this.quietMs = voiced ? 0 : this.quietMs + duration;
     if (voiced) this.speechMs += duration;
-    const maxTurnMs = Math.min(18000, 1400000000 / rate);
-    if (this.quietMs < 1850 && this.turnMs < maxTurnMs) return;
+    const maxTurnMs = Math.min(12000, 1400000000 / rate);
+    if (this.quietMs < 800 && this.turnMs < maxTurnMs) return;
 
     if (this.speechMs < 120) {
       this.resetTurn();

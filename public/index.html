@@ -43,14 +43,14 @@ let lastHeard='';
 let interimHeard='';
 let lang='en';
 let serverStatus={ttsProvider:'browser',sttProvider:'browser',llmProvider:'deterministic',availableTts:[],availableStt:[],availableLlm:['deterministic']};
-let voicePrefs={mode:'handsfree',speed:1.0,chimes:true,ttsProvider:'',sttProvider:'browser',llmProvider:'deterministic',openaiVoice:'coral'};
+let voicePrefs={mode:'handsfree',speed:1.0,chimes:true,ttsProvider:'',sttProvider:'',llmProvider:'deterministic',openaiVoice:'coral'};
 let showVoiceSettings=false;
 let showTranscript=false;
 let transcriptLog=[];
 let browserRec=null;
 let pttHolding=false;
 const hasBrowserStt=Boolean(window.SpeechRecognition||window.webkitSpeechRecognition);
-function usesGoogleBrowserStt(){return hasBrowserStt&&(!voicePrefs.sttProvider||voicePrefs.sttProvider==='browser')}
+function usesGoogleBrowserStt(){return hasBrowserStt&&(voicePrefs.sttProvider==='browser'||(!voicePrefs.sttProvider&&lang!=='as'))}
 try{
   const saved=localStorage.getItem('munshi_language');if(['as','hi','en'].includes(saved))lang=saved;
   const savedPrefs=JSON.parse(localStorage.getItem('munshi_voice_prefs')||'null');
@@ -58,6 +58,11 @@ try{
   if(!localStorage.getItem('munshi_voice_default_v2')){
     if(voicePrefs.ttsProvider==='browser')voicePrefs.ttsProvider='';
     localStorage.setItem('munshi_voice_default_v2','1');
+  }
+  if(!localStorage.getItem('munshi_assamese_stt_default_v1')){
+    if(voicePrefs.sttProvider==='browser')voicePrefs.sttProvider='';
+    localStorage.setItem('munshi_voice_prefs',JSON.stringify(voicePrefs));
+    localStorage.setItem('munshi_assamese_stt_default_v1','1');
   }
 }catch{}
 function savePrefs(){try{localStorage.setItem('munshi_voice_prefs',JSON.stringify(voicePrefs))}catch{}}
@@ -119,7 +124,7 @@ function conversation(){
   const ttsChoices = [...new Set([...(serverStatus.availableTts||[]), 'browser'])];
   const llmChoices = [...new Set([...(serverStatus.availableLlm||['deterministic'])])];
   const labelFor = p => ({sarvam:'Sarvam AI',elevenlabs:'ElevenLabs voices',openai:'ChatGPT / OpenAI',claude:'Claude (Anthropic)',local:'Local Python',browser:'Google / Browser Free',deterministic:'Fast Rules'}[p]||p);
-  const autoSttLabel = hasBrowserStt ? 'Google / Browser Free' : labelFor(serverStatus.sttProvider||'local');
+  const autoSttLabel = usesGoogleBrowserStt() ? 'Google / Browser Free' : labelFor(serverStatus.sttProvider||'elevenlabs');
   const settingsDrawer = showVoiceSettings ? `<div class="voice-drawer" aria-label="Voice settings">
     <h3>Voice Mode Settings</h3>
     <div class="setting-row"><span>Input mode</span><div class="seg">
@@ -395,7 +400,11 @@ function continueListening(){
   if(usesGoogleBrowserStt()){
     if(startBrowserRecognition())return;
   }
-  if(!micCapture.listen()) return;
+  if(!micCapture.listen()){
+    voiceState='connecting';updateVoice();
+    micCapture.open().then(()=>{if(voiceSession&&!actionPending&&screen==='conversation')continueListening()}).catch(microphoneError);
+    return;
+  }
   voiceState='listening';
   updateVoice();
   playChime('listen',voicePrefs.chimes);
