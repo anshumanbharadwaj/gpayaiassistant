@@ -16,7 +16,13 @@ export async function POST(request) {
       body:JSON.stringify({text:text.trim(),model_id:'eleven_v3',language_code:lang}),
       signal:AbortSignal.timeout(30000)
     });
-    if(!upstream.ok){console.error('ElevenLabs TTS status',upstream.status);return Response.json({error:'Assistant voice is temporarily unavailable'},{status:502})}
+    if(!upstream.ok){
+      const detail=await upstream.json().catch(()=>({}));
+      const code=detail?.detail?.code;
+      console.error('ElevenLabs TTS status',upstream.status,code||'unknown');
+      if(code==='quota_exceeded')return Response.json({error:'ElevenLabs credits are exhausted. Add credits to restore Assamese speech.'},{status:402});
+      return Response.json({error:'Assistant voice is temporarily unavailable'},{status:502});
+    }
     const audioBase64=Buffer.from(await upstream.arrayBuffer()).toString('base64');
     return Response.json({audioBase64,contentType:'audio/mpeg'},{headers:{'Cache-Control':'no-store'}});
   }catch(error){console.error('ElevenLabs TTS request failed',error?.name);return Response.json({error:'Assistant voice is temporarily unavailable'},{status:502})}
