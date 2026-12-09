@@ -1,0 +1,162 @@
+.voice-header { padding: 8px 20px; min-height: 64px; }
+.voice-brand { display: flex; align-items: center; gap: 10px; font-weight: 650; color: #e8eefb; }
+.voice-brand .mic-icon { width: 36px; height: 36px; }
+.voice-brand .mic-icon svg { width: 19px; height: 19px; }
+.voice-header .langmenu { margin: 0; }
+.voice-screen { background: radial-gradient(ellipse at 50% 8%, #1d2a42, #141519 61%); }
+.voice-call { gap: 13px; padding-top: 8px; padding-bottom: 18px; }
+/* Four solid voice bars with small, staggered movements. */
+.voice-art { display: grid; place-items: center; height: 64px; flex: none; }
+.voice-bars { display: flex; gap: 7px; height: 50px; align-items: center; }
+.voice-bars i {
+  --tint: #69a6ff;
+  --delay: 0s;
+  display: block;
+  width: 9px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--tint);
+  transform-origin: center;
+}
+.voice-bars i:nth-child(2) { --tint: #ff817a; --delay: -.6s; height: 32px; }
+.voice-bars i:nth-child(3) { --tint: #ffd666; --delay: -1.15s; height: 41px; }
+.voice-bars i:nth-child(4) { --tint: #76db9b; --delay: -1.55s; height: 28px; }
+.voice-art[data-phase="listening"] .voice-bars i { animation: munshi-bar 3.15s var(--delay) ease-in-out infinite; }
+.voice-art[data-phase="speaking"] .voice-bars i { animation: munshi-bar 1.35s var(--delay) ease-in-out infinite; }
+.voice-art:is([data-phase="processing"], [data-phase="connecting"]) .voice-bars i { animation: munshi-wait 2s var(--delay) ease-in-out infinite; }
+@keyframes munshi-bar {
+  0%, 100% { transform: translateY(1px) scaleY(.72); }
+  50% { transform: translateY(-2px) scaleY(calc(.95 + var(--input, 0) * .28)); }
+}
+@keyframes munshi-wait { 50% { transform: scaleY(.82); } }
+.voice-call .question { font-size: clamp(21px, 6vw, 26px); letter-spacing: -.02em; margin: 0 0 6px; }
+.voice-status { margin: -4px auto 0; border: 1px solid #4c6388; background: #202c42; color: #d5e5ff; border-radius: 30px; padding: 5px 13px; font-size: 13px; }
+.voice-shortcuts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.voice-shortcuts button { border-radius: 24px; background: #26334c; border: 1px solid #55698c; color: #e3edff; display: flex; align-items: center; gap: 7px; padding: 0 13px; font-size: 14px; white-space: nowrap; }
+.voice-footer { gap: 8px; border-top: 1px solid #30394b; background: #171d29; }
+.voice-controls { min-height: 66px; gap: 10px; }
+.voice-controls button { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 14px; font-weight: 650; border-radius: 24px; color: #d7e6ff; background: #26334c; }
+.voice-controls button > span[aria-hidden] { font-size: 20px; }
+.voice-controls .micbutton { gap: 2px; background: transparent; font-size: 12px; }
+.voice-controls .voice-end { background: #ffb4ab; color: #501311; }
+.voice-controls .voice-end svg { width: 17px; height: 17px; }
+.voice-type { text-align: center; color: #c6d6f1; font-size: 13px; }
+.voice-type summary { cursor: pointer; display: inline-block; padding: 7px 14px; }
+.voice-type .typed { margin-top: 6px; }
+.voicehint:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .voice-bars i { animation: none !important; } }
+.heard-text { margin: 6px 0; color: #c6d6f1; overflow-wrap: anywhere; }
+
+/* Visual refinement across the home and voice flows. */
+body { background: #0b101b; }
+.phone { background: #141820; }
+.status { color: #e9edf6; font-weight: 600; letter-spacing: .01em; }
+.prototype { background: #202735; color: #c3d5f4; letter-spacing: .09em; }
+.home-top { background: linear-gradient(160deg, #262e3e 0%, #202630 100%); padding: 12px 18px 18px; }
+.search { margin-bottom: 18px; }
+.search button { min-height: 46px; background: #343c4b; color: #e4e9f2; border: 1px solid #465063; border-radius: 25px; }
+.offer { min-height: 148px; background: linear-gradient(125deg, #3a4770 0%, #313f61 58%, #293958 100%); border: 1px solid #586897; box-shadow: 0 10px 26px #090d1c35; padding: 20px 18px; }
+.offer strong { font-size: 21px; letter-spacing: -.025em; }
+.offer p { color: #d1e3ff; font-weight: 600; margin-top: 18px; }
+.flexcard { transform: rotate(8deg) translate(8px, 4px); box-shadow: -8px 10px 20px #10182c55; }
+.features { padding: 20px 11px 12px; gap: 8px 3px; }
+.feature { gap: 10px; font-size: 13px; line-height: 1.25; }
+.tile { width: 58px; height: 58px; border-radius: 20px; background: linear-gradient(145deg, #4e70ee, #3156cf); box-shadow: inset 0 1px 0 #ffffff30, 0 5px 12px #0c1d5f45; }
+.quick { padding: 12px 17px 14px; gap: 10px; }
+.quick button { min-height: 65px; background: #242b37; border-color: #394454; border-radius: 17px; }
+.quick .circle { background: #334159; }
+.contacts { padding: 10px 17px 6px; }
+.contacts h2 { font-size: 21px; letter-spacing: -.02em; margin: 10px 5px 19px; }
+.contact-grid { row-gap: 18px; }
+.contact-grid button { line-height: 1.25; }
+.scanfloat { background: #315edd; box-shadow: 0 7px 18px #0a245f66; }
+.nav { background: #1c2330; border-top: 1px solid #384252; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+.nav button { color: #c5cede; }
+.nav .selected { color: #e9f1ff; }
+.nav .selected .navico { background: #3156a0; }
+.nav .voice { color: #d4e3ff; }
+.nav .mic-icon { box-shadow: 0 0 0 5px #273957; }
+.header { border-bottom-color: #354054; }
+.nativeheader { border-bottom: 1px solid #303947; }
+.rowbtn, .bankrow { background: #252d3a; border: 1px solid #374458; border-radius: 17px; }
+.draft, .account { background: #252d3a; border: 1px solid #39465b; }
+.pill { background: #333d4e; }
+.pill.primary { background: #b4d0ff; color: #102d59; }
+.pill.blue { background: #3d69e5; color: #fff; }
+.notice, .reassure { background: #23344b; color: #d1e3ff; }
+.phone button { transition: background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+.phone button:active:not(:disabled) { transform: scale(.97); }
+
+.voice-screen { background: radial-gradient(ellipse at 50% 0%, #263c60 0%, #182131 38%, #141820 78%); }
+.voice-header { background: #1a2435; }
+.voice-brand { letter-spacing: -.015em; }
+.voice-art { height: 82px; }
+.voice-bars { height: 62px; gap: 8px; }
+.voice-bars i { width: 10px; box-shadow: 0 5px 20px color-mix(in srgb, var(--tint) 30%, transparent); }
+.voice-status { background: #253752; border-color: #526f9d; color: #e1edff; font-weight: 500; }
+.voice-call .question { font-weight: 600; line-height: 1.18; max-width: 340px; margin: 4px auto 12px; }
+.voice-shortcuts { gap: 9px; }
+.voice-shortcuts button { min-height: 45px; background: #283954; border-color: #4a638b; }
+.voice-footer { background: #1b2536; border-top-color: #394965; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+.voice-controls button { min-height: 46px; background: #2d3d58; }
+.voice-controls .voice-end { background: #f1b5b0; }
+.voice-type summary { color: #d9e6fb; }
+.voice-drawer { background: #202b3e; border-color: #435473; }
+.typed input { background: #1b2739; border-color: #526685; }
+
+@media (max-height: 740px) {
+  .offer { min-height: 130px; }
+  .features { padding-top: 12px; padding-bottom: 8px; }
+  .quick { padding-top: 7px; padding-bottom: 8px; }
+  .voice-art { height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone button { transition: none; }
+}
+
+/* Face scan uses the five vector poses from the Figma reference. */
+.authbody { gap: 10px; padding-top: 20px; padding-bottom: 12px; }
+.authbody h1 { font-size: 22px; }
+.authbody h2 { font-size: 21px; }
+.face-visual { width: 252px; margin: 12px auto 4px; flex: none; }
+.face-frame { position: relative; display: grid; place-items: center; width: 252px; height: 252px; padding: 26px; border-radius: 15px; background: #292929; box-shadow: 0 4px 2px #0004, 0 18px 34px #0005; overflow: hidden; }
+.face-frame img { display: block; max-width: none; }
+.face-tick { position: absolute; inset: 26px; width: 200px; height: 200px; opacity: 0; color: #fff; }
+.face-tick-ring { stroke: #8ed4aa; stroke-width: 8; stroke-dasharray: 472; stroke-dashoffset: 472; transform: rotate(-90deg); transform-origin: center; }
+.face-tick-path { stroke: #fff; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 120; stroke-dashoffset: 120; }
+.face-progress { height: 3px; width: 72%; margin: 15px auto 0; border-radius: 3px; background: #3b4658; overflow: hidden; }
+.face-progress::after { content: ''; display: block; width: 100%; height: 100%; background: #8ed4aa; transform: scaleX(0); transform-origin: left; }
+.face-visual.scanning .face-frame { box-shadow: 0 4px 2px #0004, 0 0 0 4px #5a80d055, 0 18px 38px #1f4a8a55; }
+.face-visual.scanning .face-progress::after { animation: face-scan-progress 1.9s linear forwards; }
+.face-visual.complete .face-frame img { opacity: 0; }
+.face-visual.complete .face-tick { opacity: 1; animation: face-tick-appear .3s ease-out both; }
+.face-visual.complete .face-tick-ring { animation: face-ring-draw .55s ease-out forwards; }
+.face-visual.complete .face-tick-path { animation: face-check-draw .45s .22s ease-out forwards; }
+.face-visual.complete .face-progress::after { transform: scaleX(1); }
+.face-scan-status { margin: 0; color: #dbe9ff; font-weight: 600; }
+@keyframes face-scan-progress { to { transform: scaleX(1); } }
+@keyframes face-ring-draw { to { stroke-dashoffset: 0; } }
+@keyframes face-check-draw { to { stroke-dashoffset: 0; } }
+@keyframes face-tick-appear { from { transform: scale(.88); } to { transform: scale(1); } }
+@media (max-height: 740px) {
+  .authbody { gap: 6px; padding-top: 8px; }
+  .authbody .notice { padding: 10px; }
+  .face-visual { margin-top: 4px; margin-bottom: 0; }
+  .face-frame { transform: scale(.7); transform-origin: top center; margin-bottom: -75px; }
+  .face-progress { margin-top: 8px; }
+  .authbody + .bottom { padding: 10px 18px; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face-visual.scanning .face-progress::after { animation: none; }
+  .face-visual.complete .face-tick,
+  .face-visual.complete .face-tick-ring,
+  .face-visual.complete .face-tick-path { animation: none; }
+  .face-visual.complete .face-tick-ring,
+  .face-visual.complete .face-tick-path { stroke-dashoffset: 0; }
+}
+
+/* Payment confirmation actions. */
+.pill.pay-action { background: #a9e5bd; color: #103c28; border: 1px solid #c6f3d4; font-weight: 700; }
+.pill.pay-action:hover { background: #b9efc9; }
+.pill.cancel-action, .voice-controls .voice-end { background: #f6c5c8; color: #5d2029; border: 1px solid #fbd7da; font-weight: 650; }
+.check { background: #2a9d64; }

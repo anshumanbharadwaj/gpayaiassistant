@@ -1,0 +1,5 @@
+const CACHE='munshi-netlify-v1';
+const ASSETS=["/offline.html","/manifest.json","/assets/voice.css","/assets/voice-orb.js","/lib/microphone.mjs","/lib/speech.mjs","/lib/earcons.mjs","/lib/banking.js","/lib/intent.js","/lib/pcm-processor.js","/icons/icon-192.png","/icons/icon-512.png","/assets/face-id/middle.svg","/assets/face-id/left.svg","/assets/face-id/right.svg","/assets/face-id/up.svg","/assets/face-id/down.svg"];
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',event=>{const request=event.request;if(request.method!=='GET'||new URL(request.url).pathname.startsWith('/api/'))return;if(request.mode==='navigate'){event.respondWith(fetch(request).catch(()=>caches.match('/offline.html')));return}event.respondWith(caches.match(request).then(cached=>cached||fetch(request)))});
