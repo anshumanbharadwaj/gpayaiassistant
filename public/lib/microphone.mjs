@@ -171,12 +171,12 @@ export class ConversationMic {
 
       // Prefer Silero VAD v5 (neural voice activity detection, 16 kHz) for noisy mobile environments.
       try {
-        const {MicVAD} = await import('/public/assets/vad/vad.js');
+        const {MicVAD} = await import('/assets/vad/vad.js');
         if (generation !== this.generation) return;
         vad = await MicVAD.new({
           model: 'v5',
-          baseAssetPath: '/public/assets/vad/',
-          onnxWASMBasePath: '/public/assets/vad/',
+          baseAssetPath: '/assets/vad/',
+          onnxWASMBasePath: '/assets/vad/',
           audioContext: context,
           startOnLoad: false,
           positiveSpeechThreshold: 0.45,
@@ -234,7 +234,7 @@ export class ConversationMic {
         const source = context.createMediaStreamSource(stream);
         let node;
         try {
-          await context.audioWorklet.addModule('/public/lib/pcm-processor.js');
+          await context.audioWorklet.addModule('/lib/pcm-processor.js');
           node = new AudioWorkletNode(context, 'munshi-pcm');
           node.port.onmessage = ({data}) => {
             if (generation === this.generation) this.accept(data, context.sampleRate);

@@ -89,7 +89,12 @@ export class SpeechOutput {
         signal: ctl.signal
       });
       if (!result.ok) throw new Error((await result.json().catch(() => ({}))).error || 'Speech unavailable');
-      const blob = await result.blob();
+      const response = await result.json();
+      if (typeof response.audioBase64 !== 'string' || response.contentType !== 'audio/mpeg') throw new Error('Invalid speech response');
+      const binary = atob(response.audioBase64);
+      const bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
+      const blob = new Blob([bytes], {type: response.contentType});
       if (token !== this.token) return;
       const audio = this.ensureElement();
       if (!audio) throw new Error('Audio playback unavailable');
